@@ -1,8 +1,8 @@
 import Link from "next/link";
+import Script from "next/script";
 import { Container } from "@/components/shared/container";
 import { Home, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { fetchServiceMenuItems } from "@/lib/sanity";
-import { ChatWidgetLoader } from "@/components/shared/chat-widget-loader";
 
 async function getServices() {
   try {
@@ -175,7 +175,12 @@ export async function Footer() {
           </div>
         </div>
       </Container>
-      <ChatWidgetLoader />
+      <Script
+        src="https://widgets.leadconnectorhq.com/loader.js"
+        data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+        data-widget-id="69b4bc502e3176149257552e"
+        strategy="lazyOnload"
+      />
     </footer>
   );
 }
