@@ -43,7 +43,7 @@ const organizationSchema = {
   "@id": `${SITE_URL}/#organization`,
   "name": "Shumaker Roofing Company",
   "url": SITE_URL,
-  "logo": `${SITE_URL}/logo.png`,
+  "logo": `${SITE_URL}/logo.svg`,
   "image": FALLBACK_BLOG_IMAGE,
   "description": HOME_DESCRIPTION,
   "foundingDate": FOUNDING_DATE,
