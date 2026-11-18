@@ -13,7 +13,7 @@ export function VeluxWidget() {
       />
       <Script
         src="https://veluxsolutions.com/installer-embed/velux-roofer.js"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
     </>
   );
