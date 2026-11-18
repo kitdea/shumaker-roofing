@@ -22,17 +22,19 @@ export function LazyMount({
   rootMargin?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Lazy initializer instead of an effect-driven setState: environments
+  // without IntersectionObserver (old browsers, non-DOM renderers) start
+  // already "visible" so there's no state update inside an effect for a
+  // condition that's knowable synchronously at render time
+  // (react-hooks/set-state-in-effect).
+  const [visible, setVisible] = useState(
+    () => typeof IntersectionObserver === "undefined"
+  );
 
   useEffect(() => {
     if (visible) return;
     const el = ref.current;
     if (!el) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
 
     const observer = new IntersectionObserver(
       (entries) => {
