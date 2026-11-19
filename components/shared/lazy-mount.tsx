@@ -22,19 +22,33 @@ export function LazyMount({
   rootMargin?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  // Lazy initializer instead of an effect-driven setState: environments
-  // without IntersectionObserver (old browsers, non-DOM renderers) start
-  // already "visible" so there's no state update inside an effect for a
-  // condition that's knowable synchronously at render time
-  // (react-hooks/set-state-in-effect).
-  const [visible, setVisible] = useState(
-    () => typeof IntersectionObserver === "undefined"
-  );
+  // Deliberately NOT a lazy initializer here. `typeof IntersectionObserver`
+  // is undefined in Node (SSR) and defined in every real browser, so
+  // evaluating it in useState's initializer (which runs during SSR too)
+  // makes the server always render "visible" while the client's first
+  // render always renders the placeholder — a guaranteed hydration
+  // mismatch that made React discard the server-rendered GHL form/
+  // calendar iframe markup on every load (confirmed via the Next.js dev
+  // overlay: "Hydration failed because the server rendered HTML didn't
+  // match the client" pointing at this component). `useState(false)` is
+  // deterministic across server and client, so there's no mismatch; the
+  // IntersectionObserver-unsupported fallback is instead resolved inside
+  // the mount effect below, same as before.
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (visible) return;
     const el = ref.current;
     if (!el) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      // This is an environment capability check, not a value knowable at
+      // render time without risking a server/client mismatch (see note
+      // above); it must run post-mount, client-only.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
