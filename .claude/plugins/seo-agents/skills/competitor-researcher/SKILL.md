@@ -24,8 +24,8 @@ Semrush (competitive gaps)
 ```
 
 Semrush is available live over MCP — never ask the user for a Semrush CSV export. Search Console
-and GA4 are reachable through the Supermetrics MCP when connected; see Step 4 for what to do when
-they aren't.
+and GA4 are reachable through the project's `ga4-seo` MCP server (`.mcp.json`); see Step 4 for what
+to do when they aren't.
 
 ## Context
 
@@ -198,18 +198,29 @@ similar volume.
 related to your candidate clusters. A cluster whose sibling pages already convert is worth more than
 one with equal search demand and no conversion history.
 
-Both are reachable via the Supermetrics MCP:
-`data_source_discovery()` → pick Google Search Console (`ds_id: "GW"`) / Google Analytics 4 →
-`accounts_discovery(ds_id=...)` → `field_discovery(ds_id=...)` → `data_query(...)`.
-Use a 3-month window unless the user asks otherwise. For GSC, query
-`fields: "query,page,impressions,clicks,position"` — pulling `page` alongside `query` in the same
-call is what makes the Step 8 URL-level cross-check possible without a second query.
+Both are reachable via the `ga4-seo` MCP server (tools appear as `mcp__ga4-seo__*`). Supermetrics
+is not used: its trial expired 2026-06-04.
 
-**`authentication_status: AUTHENTICATED` does not mean the query will work.** Supermetrics reports
-auth per data source but bills per team, so a source can be fully authenticated and still fail at
-`data_query` with an expired-subscription error. Treat the first successful `data_query` — not the
-discovery response — as proof the source is usable, and don't score authority off a connection you
-haven't actually read data through.
+- **Search Console** — property `sc-domain:shumakerroofing.com`. `sc_top_queries(site_url,
+  date_start, date_end, limit)` returns query, clicks, impressions, CTR and position.
+  `sc_page_performance(...)` returns the same by page. The server has no single call that returns
+  query and page together, so for the Step 8 URL-level cross-check call
+  `sc_query_breakdown_by_page(site_url, page_url, ...)` once per page that matters (the target
+  pages of the candidate clusters), not once per query. Search Console data lags 2–3 days; end the
+  window at today minus 3.
+- **GA4** — property ID `428572245`. `run_report(property_id, metrics, dimensions, date_start,
+  date_end, limit)` for organic sessions, engagement and key events by `pagePath`; `top_pages(...)`
+  for a quick ranking.
+
+Use a 3-month window unless the user asks otherwise. Run `sc_list_sites` once first. It is the
+cheapest proof that the connection works.
+
+**A connected server is not proof the data is readable.** Treat the first call that returns rows,
+not the tool list, as proof the source is usable, and don't score authority off a connection you
+haven't actually read data through. If the first call errors (`SERVICE_DISABLED`, an expired or
+revoked token, a 403), report the exact error and use the fallback below. Don't retry in a loop.
+A Google OAuth app left in "Testing" status expires its refresh token every 7 days, so an
+`invalid_grant` error means the token needs re-consenting, not that the query was wrong.
 
 **If GSC or GA4 is unavailable** (source not authenticated, no account access, MCP not connected):
 do not silently fall back. Tell the user which source is missing, offer to accept a CSV export path
@@ -339,8 +350,12 @@ deleted.
 ```
 | [domain] | [keyword] | [position] | [volume] | [url] | gap/targeted | [bucket] | [today's date] |
 ```
-If the table header lacks a `Bucket` column, add it. Do NOT delete old rows — they are historical
-snapshots.
+If the table header lacks a `Bucket` column, add it. Never delete old rows outright. When the active
+table passes roughly 400 rows, move rows to `memory/seo/archive/competitors-through-<date>.md`
+instead: any row superseded by a newer row for the same domain+keyword, and any row older than 45
+days. The newest row per domain+keyword stays active, because `/keyword-researcher` and
+`/seo-project-manager` read only the active table. Do the same for `audit-findings-log.md`
+(keep the latest row per Finding ID).
 
 Then update the `## Last Snapshots` section — replace the existing line for this domain (or add if
 new):

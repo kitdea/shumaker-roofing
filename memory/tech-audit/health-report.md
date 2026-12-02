@@ -1,7 +1,11 @@
-# Health Report — 2026-09-14 09:00 UTC
+# Health Report — 2026-11-24 00:40 UTC
+
+Sitemap fetched via raw HTTP from `https://www.shumakerroofing.com/sitemap.xml` (www redirects 308 → non-www, final `https://shumakerroofing.com/sitemap.xml`). All `<loc>` values stored verbatim (non-www, no trailing slash). 54 URLs checked.
+
+Dead-link check (Step 1.4): every internal `<a href>` resolves to an inventory URL except `/services/commercial-flat-low-slope-roofing-restoration` (linked from 4 page(s): /service-areas/chambersburg-pa, /service-areas/frederick-md, /service-areas/hagerstown-md, /service-areas/reston-va). Those resolve with a single 308 from the non-www host to the canonical `/services/commercial-flat-and-low-slope-roofing-restoration` (200) — not a 404, so no finding; the links could point at the canonical URL directly.
 
 | URL | HTTP Status | Redirect Hops | Issue | Severity |
-|-----|-------------|----------------|-------|----------|
+|-----|-------------|---------------|-------|----------|
 | / | 200 | 0 | OK | — |
 | /about | 200 | 0 | OK | — |
 | /services | 200 | 0 | OK | — |
@@ -19,20 +23,22 @@
 | /services/chimney-maintenance | 200 | 0 | OK | — |
 | /services/commercial-flat-and-low-slope-roofing-restoration | 200 | 0 | OK | — |
 | /services/gutter-installation | 200 | 0 | OK | — |
-| /services/metal-roofing | 200 | 0 | Sanity field integrity: servicesImage missing | P2 |
-| /services/residential-roofing | 200 | 0 | Sanity field integrity: servicesImage missing | P2 |
+| /services/metal-roofing | 200 | 0 | OK | — |
+| /services/residential-roofing | 200 | 0 | OK | — |
 | /services/roof-installation | 200 | 0 | OK | — |
 | /services/roof-rejuvenation | 200 | 0 | OK | — |
 | /services/roof-repair | 200 | 0 | OK | — |
-| /services/roof-replacement | 200 | 0 | Sanity field integrity: servicesImage missing | P2 |
-| /services/siding | 200 | 0 | Sanity field integrity: servicesImage missing | P2 |
-| /services/skylight-installation | 200 | 0 | Sanity field integrity: servicesImage missing | P2 |
-| /services/solar-contractor | 200 | 0 | Sanity field integrity: servicesImage missing | P2 |
-| /services/storm-damage-restoration | 200 | 0 | Sanity field integrity: servicesImage missing | P2 |
-| /blog/replacing-gutters-with-new-roof-frederick-md | 200 | 0 | Sanity field integrity: featuredImage missing | P2 |
+| /services/roof-replacement | 200 | 0 | OK | — |
+| /services/skylight-installation | 200 | 0 | Sanity field integrity: servicesImage missing (H-023) | P2 |
+| /services/solar-contractor | 200 | 0 | Sanity field integrity: servicesImage missing (H-024) | P2 |
+| /services/storm-damage-restoration | 200 | 0 | Sanity field integrity: servicesImage missing (H-025) | P2 |
+| /services/siding | 200 | 0 | OK | — |
+| /services/windows | 200 | 0 | Sanity field integrity: servicesImage missing (H-053) | P2 |
+| /blog/gutter-repair-vs-replacement | 200 | 0 | OK | — |
+| /blog/replacing-gutters-with-new-roof-frederick-md | 200 | 0 | Sanity field integrity: featuredImage missing (H-050) | P2 |
 | /blog/what-to-expect-roof-rejuvenation-frederick-md | 200 | 0 | OK | — |
 | /blog/how-much-do-new-gutters-cost-maryland | 200 | 0 | OK | — |
-| /blog/how-long-do-gutters-last | 200 | 0 | Sanity field integrity: featuredImage missing | P2 |
+| /blog/how-long-do-gutters-last | 200 | 0 | Sanity field integrity: featuredImage missing (H-048) | P2 |
 | /blog/roof-rejuvenation-cost-frederick-md | 200 | 0 | OK | — |
 | /blog/7-signs-roof-needs-rejuvenation-not-replacement | 200 | 0 | OK | — |
 | /blog/roof-rejuvenation-vs-replacement-frederick-md | 200 | 0 | OK | — |
@@ -54,7 +60,3 @@
 | /service-areas/frederick-md | 200 | 0 | OK | — |
 | /service-areas/hagerstown-md | 200 | 0 | OK | — |
 | /service-areas/reston-va | 200 | 0 | OK | — |
-
-**Severity key:** P1 = critical (404, 500, missing required CMS field) · P2 = warning (redirect chain, missing image, dead internal link) · — = clean
-
-**Summary:** 52/52 URLs return HTTP 200 with 0 redirect hops. No 404s, no 5xx errors, no redirect chains, no dead internal links, no orphaned pages. 9 Sanity field-integrity warnings (P2), unchanged from the prior run: 7 service pages missing `servicesImage` (`metal-roofing`, `residential-roofing`, `roof-replacement`, `siding`, `skylight-installation`, `solar-contractor`, `storm-damage-restoration`) and 2 blog posts missing `featuredImage` (`replacing-gutters-with-new-roof-frederick-md`, `how-long-do-gutters-last`).

@@ -33,17 +33,16 @@ Build three lists:
 
 **Search Console first, if it actually works.** It has real positions, impressions, and clicks for
 every query, including local "Frederick MD" searches that national Semrush data underreports.
-Try it with one real query:
-- Supermetrics MCP: `data_source_discovery()` → Google Search Console (`ds_id: "GW"`) →
-  `accounts_discovery` → `data_query` with `fields: "query,page,position,impressions,clicks"`,
-  last 28 days.
-- or any other connected GSC tool.
+Use the project's `ga4-seo` MCP server (`.mcp.json`; tools are `mcp__ga4-seo__*`), property
+`sc-domain:shumakerroofing.com`. Try it with one real call:
+`sc_top_queries(site_url, date_start, date_end, limit=250)` over the last 28 days, ending 3 days
+ago because Search Console data lags 2–3 days.
 
-Count the source as working only when a `data_query` returns rows. "Authenticated" in discovery
-isn't proof (see `/competitor-researcher` Step 4). As of 2026-11-16, Google OAuth works but the GCP
-project hasn't enabled the Search Console / Analytics APIs, so calls return `SERVICE_DISABLED`
-(see `memory/seo/MEMORY.md`). Try once. If it fails, record why in the report and use Semrush.
-Don't retry in a loop.
+Count the source as working only when that call returns rows. A listed tool isn't proof. If it
+errors (`SERVICE_DISABLED`, `invalid_grant`, a 403, or the server isn't connected), record the exact
+error in the report and use Semrush. `invalid_grant` usually means the OAuth refresh token expired
+(7 days if the GCP consent screen is still in "Testing") and needs re-consenting. Try once. Don't
+retry in a loop. (Supermetrics was the old route and its trial expired 2026-06-04; don't use it.)
 
 **Semrush fallback.** Positions come from Semrush's monthly US database. They're national, not
 local, so a page can rank locally and still read "not in top 100" here. Mark every row from this
@@ -53,9 +52,17 @@ source `semrush` in Notes so nobody mistakes it for GSC data.
 
 ### With Search Console
 
-One `data_query` (query + page, 28 days) covers everything. For each tracked page, take its top
-queries by impressions. For each cluster, take queries containing the core term. Record average
-position, impressions, and clicks.
+The server returns queries and pages separately, so use two kinds of call over the same 28 days:
+
+- `sc_top_queries(..., limit=1000)` once. For each cluster, take the queries containing its core
+  term. Record average position, impressions, and clicks.
+- `sc_query_breakdown_by_page(site_url, page_url, ...)` once per tracked page (use the full
+  `https://shumakerroofing.com/<path>` URL, exactly as `sc_page_performance` prints it). Take its top
+  queries by impressions.
+
+The wrong-URL check needs the page → query link: a cluster query that appears under a page other
+than the one built for it is a wrong-URL finding. Pages with no rows had no impressions in the
+window; record `no impressions (gsc)`, not `not in top 100`.
 
 ### With Semrush
 

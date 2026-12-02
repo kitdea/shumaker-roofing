@@ -52,8 +52,8 @@
 | frederick flat roof replacement | local | commercial-flat | researched | 2026-11-17 | 50 | 4 |
 | frederick flat roof repair | local | commercial-flat | researched | 2026-11-17 | 50 | 2 |
 | frederick rubber roof repair | local | commercial-flat | researched | 2026-11-17 | 50 | 2 |
-| commercial roof coating | commercial | commercial-flat | researched | 2026-11-17 | 2900 | 11 |
-| commercial roof restoration | commercial | commercial-flat | researched | 2026-11-17 | 2400 | 9 |
+| commercial roof coating | commercial | commercial-flat | written | 2026-11-17 | 2900 | 11 |
+| commercial roof restoration | commercial | commercial-flat | written | 2026-11-17 | 2400 | 9 |
 | commercial flat roof repair | commercial | commercial-flat | researched | 2026-11-17 | 1900 | 2 |
 | commercial flat roof replacement | commercial | commercial-flat | researched | 2026-11-17 | 1300 | 13 |
 | commercial roof maintenance | informational | commercial-flat-blog | researched | 2026-11-17 | 5400 | 18 |

@@ -1,162 +1,77 @@
-# Open Findings — updated 2026-09-14 09:00 UTC
+# Open Findings — updated 2026-11-24 00:40 UTC
 
 | ID | Module | URL | Issue | Severity | First Seen | Age (days) | Status |
 |----|--------|-----|-------|----------|------------|------------|--------|
-| P-419 | Performance | /privacy-policy | LCP above threshold | P1 | 2026-08-17 | 28 ⚠ STALE | open |
-| P-352 | Performance | /terms-and-conditions | LCP above threshold | P1 | 2026-06-24 | 82 ⚠ STALE | open |
-| P-437 | Performance | /blog/what-to-expect-roof-rejuvenation-frederick-md | LCP above threshold | P1 | 2026-08-28 | 17 ⚠ STALE | open |
-| P-377 | Performance | /blog/when-to-get-roof-rejuvenation-frederick-md | LCP above threshold | P1 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-373 | Performance | /blog/best-roofing-contractors-in-frederick-md | LCP above threshold | P1 | 2026-06-24 | 82 ⚠ STALE | open |
-| S-086 | SEO | /projects | JSON-LD LocalBusiness missing required field 'telephone' | P1 | 2026-09-14 | 0 | open |
-| P-472 | Performance | /services/siding | LCP above threshold | P1 | 2026-09-14 | 0 | open |
-| H-047 | Health | /services/metal-roofing | Sanity field integrity: servicesImage missing | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| H-019 | Health | /services/residential-roofing | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| H-022 | Health | /services/roof-replacement | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| H-023 | Health | /services/skylight-installation | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| H-024 | Health | /services/solar-contractor | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| H-025 | Health | /services/storm-damage-restoration | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| H-050 | Health | /blog/replacing-gutters-with-new-roof-frederick-md | Sanity field integrity: featuredImage missing | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| H-048 | Health | /blog/how-long-do-gutters-last | Sanity field integrity: featuredImage missing | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-431 | Performance | /about | LCP above threshold | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| P-338 | Performance | /about | Performance score below target | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| P-339 | Performance | /services | LCP above threshold | P2 | 2026-05-21 | 116 ⚠ STALE | open |
-| P-340 | Performance | /services | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-321 | Performance | /blog | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-323 | Performance | /contact | Performance score below target | P2 | 2026-06-08 | 98 ⚠ STALE | open |
-| P-325 | Performance | /book-appointment | CLS above threshold | P2 | 2026-06-08 | 98 ⚠ STALE | open |
-| P-326 | Performance | /book-appointment | Performance score below target | P2 | 2026-06-08 | 98 ⚠ STALE | open |
-| P-342 | Performance | /service-areas | Performance score below target | P2 | 2026-06-28 | 78 ⚠ STALE | open |
-| P-343 | Performance | /careers | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-344 | Performance | /faqs | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-345 | Performance | /projects | Performance score below target | P2 | 2026-06-28 | 78 ⚠ STALE | open |
-| P-346 | Performance | /testimonials | LCP above threshold | P2 | 2026-06-28 | 78 ⚠ STALE | open |
-| P-347 | Performance | /testimonials | Performance score below target | P2 | 2026-06-28 | 78 ⚠ STALE | open |
-| P-350 | Performance | /roofs-for-heroes | Performance score below target | P2 | 2026-06-28 | 78 ⚠ STALE | open |
-| P-420 | Performance | /privacy-policy | Performance score below target | P2 | 2026-08-17 | 28 ⚠ STALE | open |
-| P-354 | Performance | /services/chimney-maintenance | LCP above threshold | P2 | 2026-06-08 | 98 ⚠ STALE | open |
-| P-355 | Performance | /services/chimney-maintenance | Performance score below target | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| P-357 | Performance | /services/commercial-flat-and-low-slope-roofing-restoration | Performance score below target | P2 | 2026-08-04 | 41 ⚠ STALE | open |
-| P-417 | Performance | /services/gutter-installation | LCP above threshold | P2 | 2026-08-10 | 35 ⚠ STALE | open |
-| P-358 | Performance | /services/gutter-installation | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-399 | Performance | /services/metal-roofing | Performance score below target | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-360 | Performance | /services/residential-roofing | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-362 | Performance | /services/roof-installation | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-364 | Performance | /services/roof-rejuvenation | Performance score below target | P2 | 2026-06-08 | 98 ⚠ STALE | open |
-| P-366 | Performance | /services/roof-repair | Performance score below target | P2 | 2026-06-08 | 98 ⚠ STALE | open |
-| P-422 | Performance | /services/skylight-installation | Performance score below target | P2 | 2026-08-17 | 28 ⚠ STALE | open |
-| P-369 | Performance | /services/solar-contractor | LCP above threshold | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| P-450 | Performance | /services/solar-contractor | Performance score below target | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| P-451 | Performance | /services/storm-damage-restoration | Performance score below target | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| P-438 | Performance | /blog/what-to-expect-roof-rejuvenation-frederick-md | Performance score below target | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| P-434 | Performance | /blog/how-much-do-new-gutters-cost-maryland | LCP above threshold | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| P-403 | Performance | /blog/how-much-do-new-gutters-cost-maryland | Performance score below target | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-424 | Performance | /blog/how-long-do-gutters-last | Performance score below target | P2 | 2026-08-17 | 28 ⚠ STALE | open |
-| P-371 | Performance | /blog/roof-rejuvenation-cost-frederick-md | LCP above threshold | P2 | 2026-08-03 | 42 ⚠ STALE | open |
-| P-426 | Performance | /blog/roof-rejuvenation-cost-frederick-md | Performance score below target | P2 | 2026-08-17 | 28 ⚠ STALE | open |
-| P-329 | Performance | /blog/7-signs-roof-needs-rejuvenation-not-replacement | LCP above threshold | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-330 | Performance | /blog/7-signs-roof-needs-rejuvenation-not-replacement | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-435 | Performance | /blog/roof-rejuvenation-vs-replacement-frederick-md | LCP above threshold | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| P-376 | Performance | /blog/roof-rejuvenation-vs-replacement-frederick-md | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-378 | Performance | /blog/when-to-get-roof-rejuvenation-frederick-md | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-380 | Performance | /blog/what-is-roof-rejuvenation | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-406 | Performance | /blog/roof-replacement-tax-credit-2026 | LCP above threshold | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-408 | Performance | /blog/summer-roof-inspection-checklist-frederick-md | LCP above threshold | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-382 | Performance | /blog/why-attic-ventilation-matters-in-summer-frederick-md | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-374 | Performance | /blog/best-roofing-contractors-in-frederick-md | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-384 | Performance | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-410 | Performance | /blog/roof-repair-frederick-md | LCP above threshold | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-385 | Performance | /blog/roof-repair-frederick-md | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-386 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | LCP above threshold | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| P-387 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-388 | Performance | /blog/preparing-your-roof-for-summer-storms-in-frederick-md | LCP above threshold | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| P-389 | Performance | /blog/preparing-your-roof-for-summer-storms-in-frederick-md | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-411 | Performance | /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | LCP above threshold | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-390 | Performance | /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | Performance score below target | P2 | 2026-06-24 | 82 ⚠ STALE | open |
-| P-392 | Performance | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | Performance score below target | P2 | 2026-07-21 | 55 ⚠ STALE | open |
-| P-393 | Performance | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | Performance score below target | P2 | 2026-06-28 | 78 ⚠ STALE | open |
-| P-332 | Performance | /blog/author/tyler-schisler | Performance score below target | P2 | 2026-08-03 | 42 ⚠ STALE | open |
-| P-394 | Performance | /service-areas/chambersburg-pa | Performance score below target | P2 | 2026-06-08 | 98 ⚠ STALE | open |
-| P-415 | Performance | /service-areas/frederick-md | Performance score below target | P2 | 2026-08-09 | 36 ⚠ STALE | open |
-| P-444 | Performance | /service-areas/hagerstown-md | Performance score below target | P2 | 2026-08-28 | 17 ⚠ STALE | open |
-| H-052 | Health | /services/siding | Sanity field integrity: servicesImage missing | P2 | 2026-09-09 | 5 | open |
-| S-085 | SEO | /blog/replacing-gutters-with-new-roof-frederick-md | Missing og:image | P2 | 2026-09-09 | 5 | open |
-| P-466 | Performance | /contact | LCP above threshold | P2 | 2026-09-09 | 5 | open |
-| P-455 | Performance | /terms-and-conditions | Performance score below target | P2 | 2026-09-09 | 5 | open |
-| P-471 | Performance | /services/metal-roofing | CLS above threshold | P2 | 2026-09-14 | 0 | open |
-| P-456 | Performance | /services/roof-replacement | LCP above threshold | P2 | 2026-09-09 | 5 | open |
-| P-457 | Performance | /services/roof-replacement | Performance score below target | P2 | 2026-09-09 | 5 | open |
-| P-458 | Performance | /services/siding | Performance score below target | P2 | 2026-09-09 | 5 | open |
-| P-459 | Performance | /blog/replacing-gutters-with-new-roof-frederick-md | Performance score below target | P2 | 2026-09-09 | 5 | open |
-| P-473 | Performance | /blog/roof-rejuvenation-vs-replacement-frederick-md | CLS above threshold | P2 | 2026-09-14 | 0 | open |
-| P-460 | Performance | /blog/roof-replacement-tax-credit-2026 | Performance score below target | P2 | 2026-09-09 | 5 | open |
-| P-461 | Performance | /blog/summer-roof-inspection-checklist-frederick-md | Performance score below target | P2 | 2026-09-09 | 5 | open |
-| P-432 | Performance | /blog | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-449 | Performance | /services/residential-roofing | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-433 | Performance | /blog/how-long-do-gutters-last | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-462 | Performance | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | LCP above threshold | P1 | 2026-09-09 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-336 | Performance | / | Performance score below target | P2 | 2026-06-08 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-397 | Performance | /faqs | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-363 | Performance | /services/roof-rejuvenation | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-379 | Performance | /blog/what-is-roof-rejuvenation | LCP above threshold | P2 | 2026-07-21 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-396 | Performance | /service-areas/reston-va | Performance score below target | P2 | 2026-06-24 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-467 | Performance | /faqs | CLS above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-468 | Performance | /blog/replacing-gutters-with-new-roof-frederick-md | LCP above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-469 | Performance | /blog/replacing-gutters-with-new-roof-frederick-md | CLS above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-470 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | CLS above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-463 | Performance | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | LCP above threshold | P2 | 2026-09-09 | — | closed (2026-09-14: resolved — not present in this run's results) |
-| P-446 | Performance | /services | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-447 | Performance | /services/gutter-installation | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-464 | Performance | /blog/author/tyler-schisler | LCP above threshold | P1 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| S-081 | SEO | /blog/replacing-gutters-with-new-roof-frederick-md | Missing meta description | P1 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| S-082 | SEO | /service-areas/hagerstown-md | Missing meta description | P1 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| H-018 | Health | /services/gutter-installation | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| H-020 | Health | /services/roof-rejuvenation | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| H-051 | Health | /blog/what-to-expect-roof-rejuvenation-frederick-md | Sanity field integrity: featuredImage missing | P2 | 2026-08-28 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-335 | Performance | / | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-410 | Performance | /blog/roof-repair-frederick-md | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-421 | Performance | /services/metal-roofing | Performance score below target | P2 | 2026-08-17 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-452 | Performance | /about | CLS above threshold | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-453 | Performance | /blog | CLS above threshold | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-454 | Performance | /roofs-for-heroes | LCP above threshold | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-465 | Performance | /blog/author/tyler-schisler | Performance score below target | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| S-083 | SEO | /blog/replacing-gutters-with-new-roof-frederick-md | Missing og:description | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| S-084 | SEO | /service-areas/hagerstown-md | Missing og:description | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| S-079 | SEO | /blog/how-much-do-new-gutters-cost-maryland | noindex detected — logged only, no action taken | INFO | 2026-08-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
-| P-373 | Performance | /blog/best-roofing-contractors-in-frederick-md | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-365 | Performance | /services/roof-repair | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-341 | Performance | /service-areas | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| H-017 | Health | /services/commercial-flat-and-low-slope-roofing-restoration | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| H-021 | Health | /services/roof-repair | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-356 | Performance | /services/commercial-flat-and-low-slope-roofing-restoration | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-369 | Performance | /services/solar-contractor | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-383 | Performance | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-330 | Performance | /blog/7-signs-roof-needs-rejuvenation-not-replacement | Performance score below target | P2 | 2026-07-21 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-384 | Performance | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Performance score below target | P2 | 2026-07-21 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-413 | Performance | /service-areas/chambersburg-pa | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-419 | Performance | /privacy-policy | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| H-049 | Health | /blog/replacing-gutters-with-new-roof-frederick-md | Live page, not present in sitemap.xml | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-436 | Performance | /blog/roof-replacement-tax-credit-2026 | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-439 | Performance | /blog/why-attic-ventilation-matters-in-summer-frederick-md | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-440 | Performance | /careers | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-441 | Performance | /projects | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-442 | Performance | /service-areas/frederick-md | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-443 | Performance | /service-areas/hagerstown-md | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-445 | Performance | /service-areas/reston-va | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-448 | Performance | /services/metal-roofing | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
-| P-327 | Performance | /services/skylight-installation | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-391 | Performance | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-367 | Performance | /services/roof-replacement | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-386 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-348 | Performance | /roofs-for-heroes | LCP above threshold | P2 | 2026-06-28 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-368 | Performance | /services/roof-replacement | Performance score below target | P2 | 2026-07-21 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-353 | Performance | /terms-and-conditions | Performance score below target | P2 | 2026-08-04 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-400 | Performance | /services/storm-damage-restoration | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-409 | Performance | /blog/summer-roof-inspection-checklist-frederick-md | Performance score below target | P2 | 2026-08-09 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-412 | Performance | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-425 | Performance | /blog/roof-rejuvenation-cost-frederick-md | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-427 | Performance | /blog/author/tyler-schisler | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-428 | Performance | /blog/author/tyler-schisler | Performance score below target | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
-| P-430 | Performance | / | CLS above threshold | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-402 | Performance | /blog/how-much-do-new-gutters-cost-maryland | LCP above threshold | P1 | 2026-08-09 | 107 ⚠ STALE | open |
+| P-325 | Performance | /book-appointment | CLS above threshold | P2 | 2026-06-08 | 169 ⚠ STALE | open |
+| P-321 | Performance | /blog | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-323 | Performance | /contact | Performance score below target | P2 | 2026-06-08 | 169 ⚠ STALE | open |
+| P-326 | Performance | /book-appointment | Performance score below target | P2 | 2026-06-08 | 169 ⚠ STALE | open |
+| P-330 | Performance | /blog/7-signs-roof-needs-rejuvenation-not-replacement | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-335 | Performance | / | LCP above threshold | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| P-336 | Performance | / | Performance score below target | P2 | 2026-06-08 | 169 ⚠ STALE | open |
+| P-338 | Performance | /about | Performance score below target | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| P-340 | Performance | /services | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-344 | Performance | /faqs | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-345 | Performance | /projects | Performance score below target | P2 | 2026-06-28 | 149 ⚠ STALE | open |
+| P-347 | Performance | /testimonials | Performance score below target | P2 | 2026-06-28 | 149 ⚠ STALE | open |
+| P-350 | Performance | /roofs-for-heroes | Performance score below target | P2 | 2026-06-28 | 149 ⚠ STALE | open |
+| P-355 | Performance | /services/chimney-maintenance | Performance score below target | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| P-357 | Performance | /services/commercial-flat-and-low-slope-roofing-restoration | Performance score below target | P2 | 2026-08-04 | 112 ⚠ STALE | open |
+| P-358 | Performance | /services/gutter-installation | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-360 | Performance | /services/residential-roofing | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-362 | Performance | /services/roof-installation | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-364 | Performance | /services/roof-rejuvenation | Performance score below target | P2 | 2026-06-08 | 169 ⚠ STALE | open |
+| P-366 | Performance | /services/roof-repair | Performance score below target | P2 | 2026-06-08 | 169 ⚠ STALE | open |
+| P-378 | Performance | /blog/when-to-get-roof-rejuvenation-frederick-md | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-382 | Performance | /blog/why-attic-ventilation-matters-in-summer-frederick-md | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-384 | Performance | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-385 | Performance | /blog/roof-repair-frederick-md | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-389 | Performance | /blog/preparing-your-roof-for-summer-storms-in-frederick-md | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-392 | Performance | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-393 | Performance | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | Performance score below target | P2 | 2026-06-28 | 149 ⚠ STALE | open |
+| P-394 | Performance | /service-areas/chambersburg-pa | Performance score below target | P2 | 2026-06-08 | 169 ⚠ STALE | open |
+| P-396 | Performance | /service-areas/reston-va | Performance score below target | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| P-415 | Performance | /service-areas/frederick-md | Performance score below target | P2 | 2026-08-09 | 107 ⚠ STALE | open |
+| P-420 | Performance | /privacy-policy | Performance score below target | P2 | 2026-08-17 | 99 ⚠ STALE | open |
+| P-422 | Performance | /services/skylight-installation | Performance score below target | P2 | 2026-08-17 | 99 ⚠ STALE | open |
+| P-424 | Performance | /blog/how-long-do-gutters-last | Performance score below target | P2 | 2026-08-17 | 99 ⚠ STALE | open |
+| P-426 | Performance | /blog/roof-rejuvenation-cost-frederick-md | Performance score below target | P2 | 2026-08-17 | 99 ⚠ STALE | open |
+| P-444 | Performance | /service-areas/hagerstown-md | Performance score below target | P2 | 2026-08-28 | 88 ⚠ STALE | open |
+| P-457 | Performance | /services/roof-replacement | Performance score below target | P2 | 2026-09-09 | 76 ⚠ STALE | open |
+| P-460 | Performance | /blog/roof-replacement-tax-credit-2026 | Performance score below target | P2 | 2026-09-09 | 76 ⚠ STALE | open |
+| P-461 | Performance | /blog/summer-roof-inspection-checklist-frederick-md | Performance score below target | P2 | 2026-09-09 | 76 ⚠ STALE | open |
+| P-332 | Performance | /blog/author/tyler-schisler | Performance score below target | P2 | 2026-08-03 | 113 ⚠ STALE | open |
+| P-353 | Performance | /terms-and-conditions | Performance score below target | P2 | 2026-08-04 | 112 ⚠ STALE | open |
+| P-380 | Performance | /blog/what-is-roof-rejuvenation | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-403 | Performance | /blog/how-much-do-new-gutters-cost-maryland | Performance score below target | P2 | 2026-08-09 | 107 ⚠ STALE | open |
+| H-023 | Health | /services/skylight-installation | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| H-024 | Health | /services/solar-contractor | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| H-025 | Health | /services/storm-damage-restoration | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| H-048 | Health | /blog/how-long-do-gutters-last | Sanity field integrity: featuredImage missing | P2 | 2026-08-09 | 107 ⚠ STALE | open |
+| H-050 | Health | /blog/replacing-gutters-with-new-roof-frederick-md | Sanity field integrity: featuredImage missing | P2 | 2026-08-28 | 88 ⚠ STALE | open |
+| S-085 | SEO | /blog/replacing-gutters-with-new-roof-frederick-md | Missing og:image | P2 | 2026-09-09 | 76 ⚠ STALE | open |
+| P-376 | Performance | /blog/roof-rejuvenation-vs-replacement-frederick-md | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-387 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | Performance score below target | P2 | 2026-07-21 | 126 ⚠ STALE | open |
+| P-390 | Performance | /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | Performance score below target | P2 | 2026-06-24 | 153 ⚠ STALE | open |
+| P-399 | Performance | /services/metal-roofing | Performance score below target | P2 | 2026-08-09 | 107 ⚠ STALE | open |
+| P-438 | Performance | /blog/what-to-expect-roof-rejuvenation-frederick-md | Performance score below target | P2 | 2026-08-28 | 88 ⚠ STALE | open |
+| P-339 | Performance | /services | LCP above threshold | P2 | 2026-05-21 | 187 ⚠ STALE | open |
+| P-475 | Performance | /blog/gutter-repair-vs-replacement | Performance score below target | P2 | 2026-11-22 | 2 | open |
+| H-053 | Health | /services/windows | Sanity field integrity: servicesImage missing | P2 | 2026-11-22 | 2 | open |
+| P-342 | Performance | /service-areas | Performance score below target | P2 | 2026-06-28 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-343 | Performance | /careers | Performance score below target | P2 | 2026-07-21 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-374 | Performance | /blog/best-roofing-contractors-in-frederick-md | Performance score below target | P2 | 2026-07-21 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-383 | Performance | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-450 | Performance | /services/solar-contractor | Performance score below target | P2 | 2026-08-28 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-459 | Performance | /blog/replacing-gutters-with-new-roof-frederick-md | Performance score below target | P2 | 2026-09-09 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-401 | Performance | /services/storm-damage-restoration | Performance score below target | P2 | 2026-08-09 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-406 | Performance | /blog/roof-replacement-tax-credit-2026 | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-412 | Performance | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-474 | Performance | /services/windows | Performance score below target | P2 | 2026-11-22 | — | closed (2026-11-24: resolved — not present in this run's results) |
+| P-435 | Performance | /blog/roof-rejuvenation-vs-replacement-frederick-md | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-346 | Performance | /testimonials | LCP above threshold | P2 | 2026-06-28 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-458 | Performance | /services/siding | Performance score below target | P2 | 2026-09-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
 | H-001 | Health | /about | 404 Not Found | P1 | 2026-05-21 | — | closed |
 | H-002 | Health | /service-areas | 404 Not Found | P1 | 2026-05-21 | — | closed |
 | H-003 | Health | /service-areas/adamstown-md | 404 Not Found | P1 | 2026-05-21 | — | closed |
@@ -173,6 +88,12 @@
 | H-014 | Health | /services/roof-rejuvenation | Binary/JPEG response instead of HTML — possible image redirect | P2 | 2026-05-21 | — | closed |
 | H-015 | Health | /services/chimney-maintenance | Binary/JPEG response instead of HTML — possible image redirect | P2 | 2026-05-21 | — | closed |
 | H-016 | Health | /service-areas/ | Redirect chain: www→non-www, then trailing-slash strip | P2 | 2026-08-04 | — | closed (2026-08-04: resolved — sitemap URL no longer redirects, 0 hops this run per commit 07361de fix) |
+| H-017 | Health | /services/commercial-flat-and-low-slope-roofing-restoration | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| H-018 | Health | /services/gutter-installation | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| H-019 | Health | /services/residential-roofing | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| H-020 | Health | /services/roof-rejuvenation | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| H-021 | Health | /services/roof-repair | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| H-022 | Health | /services/roof-replacement | Sanity field integrity: servicesImage missing | P2 | 2026-06-24 | — | closed (2026-11-22: resolved — not present in this run's results) |
 | H-026 | Health | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Sanity field integrity: featuredImage missing | P2 | 2026-06-24 | — | closed (2026-08-03: featuredImage now present) |
 | H-027 | Health | /blog/best-roofing-contractors-in-frederick-md | Sanity field integrity: featuredImage missing | P2 | 2026-06-24 | — | closed (2026-08-03: featuredImage now present) |
 | H-028 | Health | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | Sitemap entry returns 404 Not Found — stale slug | P1 | 2026-06-24 | — | closed |
@@ -194,6 +115,95 @@
 | H-044 | Health | /privacy-policy | Live page, not present in sitemap.xml | P2 | 2026-08-03 | — | closed (2026-08-03: now present in sitemap.xml (commit a1b369e)) |
 | H-045 | Health | /terms-and-conditions | Live page, not present in sitemap.xml | P2 | 2026-08-03 | — | closed (2026-08-03: now present in sitemap.xml (commit a1b369e)) |
 | H-046 | Health | /blog/roof-rejuvenation-cost-frederick-md | Sanity field integrity: publishedDate missing | P2 | 2026-08-03 | — | closed (2026-08-04: resolved — publishedDate patched in Sanity via mutation API) |
+| H-047 | Health | /services/metal-roofing | Sanity field integrity: servicesImage missing | P2 | 2026-08-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| H-049 | Health | /blog/replacing-gutters-with-new-roof-frederick-md | Live page, not present in sitemap.xml | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| H-051 | Health | /blog/what-to-expect-roof-rejuvenation-frederick-md | Sanity field integrity: featuredImage missing | P2 | 2026-08-28 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| H-052 | Health | /services/siding | Sanity field integrity: servicesImage missing | P2 | 2026-09-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| S-001 | SEO | lib/utils.ts:22 | SITE_URL typo: "shumakeroofing.com" missing 'er' — may corrupt canonical URL generation | P2 | 2026-05-21 | — | closed |
+| S-002 | SEO | /robots.txt | Sitemap directive uses no-www (shumakerroofing.com) while canonical domain is www.shumakerroofing.com | P2 | 2026-05-21 | — | closed |
+| S-003 | SEO | / | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
+| S-004 | SEO | /services | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
+| S-005 | SEO | /blog | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
+| S-006 | SEO | /contact | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
+| S-007 | SEO | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Article/BlogPosting JSON-LD schema not confirmed | P2 | 2026-05-21 | — | closed |
+| S-008 | SEO | Multiple live pages | Meta description, canonical, og tags not verifiable via automated check — manual review needed | P2 | 2026-05-21 | — | closed |
+| S-009 | SEO | / | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
+| S-010 | SEO | /about | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-011 | SEO | /services | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-012 | SEO | /blog | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-013 | SEO | /contact | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-014 | SEO | /book-appointment | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-015 | SEO | /service-areas/ | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-016 | SEO | /service-areas/chambersburg-pa | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
+| S-017 | SEO | /service-areas/frederick-md | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
+| S-018 | SEO | /service-areas/hagerstown-md | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
+| S-019 | SEO | /service-areas/reston-va | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
+| S-020 | SEO | /about | No JSON-LD schema detected | P2 | 2026-06-08 | — | closed |
+| S-021 | SEO | /service-areas/ | No JSON-LD schema detected | P2 | 2026-06-08 | — | closed |
+| S-022 | SEO | /blog/roof-replacement-tax-credit-2026-what-homeowners-need-to-know | Duplicate content/title vs. linked-but-unsitemapped /blog/roof-replacement-tax-credit-2026 | P2 | 2026-06-08 | — | closed |
+| S-023 | SEO | /blog/the-best-roofing-contractors-in-frederick-md-why-shumaker-roofing-is-your-1-choice | Duplicate content/title vs. linked-but-unsitemapped /blog/best-roofing-contractors-in-frederick-md | P2 | 2026-06-08 | — | closed |
+| S-024 | SEO | /blog/three-common-winter-roof-damage-issues-how-to-prevent-them | Duplicate content/title vs. linked-but-unsitemapped /blog/common-winter-roof-damage-issues-and-how-to-prevent-them | P2 | 2026-06-08 | — | closed |
+| S-025 | SEO | /blog/roof-replacement-tax-credit-2026-what-homeowners-need-to-know | Orphaned page — zero inbound internal links | P2 | 2026-06-08 | — | closed |
+| S-026 | SEO | /blog/the-best-roofing-contractors-in-frederick-md-why-shumaker-roofing-is-your-1-choice | Orphaned page — zero inbound internal links | P2 | 2026-06-08 | — | closed |
+| S-027 | SEO | /blog/three-common-winter-roof-damage-issues-how-to-prevent-them | Orphaned page — zero inbound internal links | P2 | 2026-06-08 | — | closed |
+| S-028 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | Sitemap `<loc>` resolves to 404 — stale slug, no matching Sanity document | P1 | 2026-06-24 | — | closed |
+| S-029 | SEO | /careers | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
+| S-030 | SEO | /faqs | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
+| S-031 | SEO | /projects | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
+| S-032 | SEO | /testimonials | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
+| S-033 | SEO | /roofs-for-heroes | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
+| S-034 | SEO | /services/commercial-flat-and-low-slope-roofing-restoration | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-035 | SEO | /services/gutter-installation | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-036 | SEO | /services/residential-roofing | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-037 | SEO | /services/roof-rejuvenation | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-038 | SEO | /services/roof-repair | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-039 | SEO | /services/roof-replacement | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-040 | SEO | /services/skylight-installation | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-041 | SEO | /services/solar-contractor | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-042 | SEO | /services/storm-damage-restoration | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-043 | SEO | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Missing og:image meta tag | P2 | 2026-06-24 | — | closed (2026-08-03: og tag now present) |
+| S-044 | SEO | /blog/best-roofing-contractors-in-frederick-md | Missing og:image meta tag | P2 | 2026-06-24 | — | closed (2026-08-03: og tag now present) |
+| S-045 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | No canonical tag present (404 page) | P2 | 2026-06-24 | — | closed |
+| S-046 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | noindex detected — logged only, no action taken | INFO | 2026-06-24 | — | closed |
+| S-047 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | Orphaned — zero inbound internal links | P2 | 2026-06-24 | — | closed |
+| S-048 | SEO | /careers | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-049 | SEO | /faqs | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-050 | SEO | /projects | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-051 | SEO | /testimonials | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-052 | SEO | /roofs-for-heroes | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
+| S-053 | SEO | /testimonials | No JSON-LD schema block detected | P2 | 2026-06-28 | — | closed (2026-07-03: added WebPage+BreadcrumbList @graph schema) |
+| S-054 | SEO | /roofs-for-heroes | No JSON-LD schema block detected | P2 | 2026-06-28 | — | closed (2026-07-03: added WebPage+BreadcrumbList @graph schema) |
+| S-055 | SEO | /testimonials | Orphaned page — zero inbound internal links | P2 | 2026-06-28 | — | closed (2026-07-03: homepage already had a static "Read More Testimonials" link; added to Footer Quick Links too) |
+| S-056 | SEO | /roofs-for-heroes | Orphaned page — zero inbound internal links | P2 | 2026-06-28 | — | closed (2026-07-03: root cause was the only link living inside the navbar's client-side hover dropdown, absent from server-rendered HTML; added a static link in Footer Quick Links) |
+| S-057 | SEO | /blog/roof-repair-frederick-md | Missing og:image meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
+| S-058 | SEO | /blog/maryland-roof-rejuvenation-contractor-frederick-md | Missing og:description meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
+| S-059 | SEO | /blog/when-to-get-roof-rejuvenation-frederick-md | Missing og:description meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
+| S-060 | SEO | /blog/roof-replacement-tax-credit-2026 | Missing og:description meta tag | P2 | 2026-08-03 | — | closed (2026-08-04: resolved — og:description tag IS present this run (correct multi-line-aware parsing). Same caveat as S-077/078.) |
+| S-061 | SEO | /blog/summer-roof-inspection-checklist-frederick-md | Missing og:description meta tag | P2 | 2026-08-03 | — | closed (2026-08-04: resolved — og:description tag IS present this run (correct multi-line-aware parsing). Same caveat as S-077/078.) |
+| S-062 | SEO | /blog/why-attic-ventilation-matters-in-summer-frederick-md | Missing og:description meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
+| S-063 | SEO | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | Keyword cannibalization vs. two sibling "summer heat damage" posts | P2 | 2026-07-21 | — | closed (2026-08-04: resolved (2026-08-03: confirmed independently by content-auditor's audit-findings-log.md — 'summer heat damage' cluster fully cross-linked, no retitling needed; commit 5c3d25d)) |
+| S-064 | SEO | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | Keyword cannibalization vs. sibling posts; duplicate og:image with /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | P2 | 2026-07-21 | — | closed (2026-08-04: resolved (2026-08-03: confirmed independently by content-auditor's audit-findings-log.md — cluster cross-linked, duplicate og:image no longer an open issue)) |
+| S-065 | SEO | /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | Keyword cannibalization vs. sibling posts; duplicate og:image with /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | P2 | 2026-07-21 | — | closed (2026-08-04: resolved (2026-08-03: confirmed independently by content-auditor's audit-findings-log.md — cluster cross-linked, duplicate og:image no longer an open issue)) |
+| S-066 | SEO | /blog/when-to-get-roof-rejuvenation-frederick-md | Title/og:title has a trailing space — cosmetic Sanity data defect | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
+| S-067 | SEO | /blog/maryland-roof-rejuvenation-contractor-frederick-md | Meta description has leading whitespace | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
+| S-068 | SEO | /blog/why-attic-ventilation-matters-in-summer-frederick-md | Meta description has leading whitespace | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
+| S-069 | SEO | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | Title has a trailing space — cosmetic Sanity data defect | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
+| S-070 | SEO | /privacy-policy | Live page absent from sitemap.xml | P2 | 2026-08-03 | — | closed (2026-08-03: now present in sitemap.xml (commit a1b369e)) |
+| S-071 | SEO | /terms-and-conditions | Live page absent from sitemap.xml | P2 | 2026-08-03 | — | closed (2026-08-03: now present in sitemap.xml (commit a1b369e)) |
+| S-072 | SEO | /blog/the-best-roofing-contractors-in-frederick-md-why-shumaker-roofing-is-your-1-choice | Orphaned — zero inbound internal links (stale sitemap entry that 308-redirects to its own canonical target /blog/best-roofing-contractors-in-frederick-md) | P2 | (see prior log) | — | closed (2026-08-03: URL removed from sitemap.xml entirely — no longer trackable, redirects cleanly to canonical target) |
+| S-073 | SEO | /privacy-policy | Missing og:image meta tag | P2 | 2026-08-03 | — | closed (2026-08-03: og:image tag now present (commit a1b369e)) |
+| S-074 | SEO | /terms-and-conditions | Missing og:image meta tag | P2 | 2026-08-03 | — | closed (2026-08-03: og:image tag now present (commit a1b369e)) |
+| S-075 | SEO | /privacy-policy | No JSON-LD schema block detected | P2 | 2026-08-03 | — | closed (2026-08-03: JSON-LD schema block now present (commit a1b369e)) |
+| S-076 | SEO | /terms-and-conditions | No JSON-LD schema block detected | P2 | 2026-08-03 | — | closed (2026-08-03: JSON-LD schema block now present (commit a1b369e)) |
+| S-077 | SEO | /blog/roof-replacement-tax-credit-2026 | Missing meta description | P1 | 2026-08-03 | — | closed (2026-08-04: resolved — meta description tag IS present this run (correct multi-line-aware parsing); prior 'missing' was a false negative from line-based HTML parsing. Content still has cosmetic trailing-newline defect and may be showing stale pre-fix ISR cache — see technical-seo.md caveat.) |
+| S-078 | SEO | /blog/summer-roof-inspection-checklist-frederick-md | Missing meta description | P1 | 2026-08-03 | — | closed (2026-08-04: resolved — meta description tag IS present this run (correct multi-line-aware parsing); prior 'missing' was a false negative. Same caveat as S-077 — see technical-seo.md.) |
+| S-079 | SEO | /blog/how-much-do-new-gutters-cost-maryland | noindex detected — logged only, no action taken | INFO | 2026-08-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| S-080 | SEO | /blog/how-long-do-gutters-last | noindex detected — logged only, no action taken | INFO | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
+| S-081 | SEO | /blog/replacing-gutters-with-new-roof-frederick-md | Missing meta description | P1 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| S-082 | SEO | /service-areas/hagerstown-md | Missing meta description | P1 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| S-083 | SEO | /blog/replacing-gutters-with-new-roof-frederick-md | Missing og:description | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| S-084 | SEO | /service-areas/hagerstown-md | Missing og:description | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| S-086 | SEO | /projects | JSON-LD LocalBusiness missing required field 'telephone' | P1 | 2026-09-14 | — | closed (2026-11-22: resolved — not present in this run's results) |
 | P-001 | Performance | /services | LCP poor: 10156ms (threshold 4000ms) | P1 | 2026-05-21 | — | closed |
 | P-002 | Performance | / | CLS needs work: 0.139 (threshold 0.25) | P2 | 2026-05-21 | — | closed |
 | P-003 | Performance | /blog | LCP needs work: 2914ms · CLS needs work: 0.132 | P2 | 2026-05-21 | — | closed |
@@ -516,113 +526,106 @@
 | P-320 | Performance | /blog | LCP above threshold | P2 | 2026-05-21 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-322 | Performance | /contact | LCP above threshold | P1 | 2026-07-21 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-324 | Performance | /book-appointment | LCP above threshold | P2 | 2026-07-21 | — | closed (2026-08-10: resolved — not present in this run) |
+| P-327 | Performance | /services/skylight-installation | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
 | P-328 | Performance | /services/skylight-installation | Performance score below target | P2 | 2026-06-24 | — | closed (2026-08-10: resolved — not present in this run) |
+| P-329 | Performance | /blog/7-signs-roof-needs-rejuvenation-not-replacement | LCP above threshold | P2 | 2026-07-21 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-330 | Performance | /blog/7-signs-roof-needs-rejuvenation-not-replacement | Performance score below target | P2 | 2026-07-21 | — | closed (2026-09-09: resolved — not present in this run's results) |
 | P-331 | Performance | /blog/author/tyler-schisler | LCP above threshold | P1 | 2026-08-03 | — | closed (2026-08-10: resolved — not present in this run) |
 | P-332 | Performance | /blog/author/tyler-schisler | Performance score below target | P2 | 2026-08-03 | — | closed (2026-08-10: resolved — not present in this run) |
 | P-333 | Performance | /service-areas/hagerstown-md | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-334 | Performance | /service-areas/hagerstown-md | Performance score below target | P2 | 2026-06-24 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-337 | Performance | /about | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-339 | Performance | /services | LCP above threshold | P2 | 2026-05-21 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-341 | Performance | /service-areas | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-348 | Performance | /roofs-for-heroes | LCP above threshold | P2 | 2026-06-28 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
 | P-349 | Performance | /roofs-for-heroes | CLS above threshold | P2 | 2026-08-04 | — | closed (2026-08-09: not present in this run) |
 | P-351 | Performance | /privacy-policy | Performance score below target | P2 | 2026-08-03 | — | closed (2026-08-09: not present in this run) |
+| P-352 | Performance | /terms-and-conditions | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-354 | Performance | /services/chimney-maintenance | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-356 | Performance | /services/commercial-flat-and-low-slope-roofing-restoration | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
 | P-359 | Performance | /services/residential-roofing | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-361 | Performance | /services/roof-installation | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-363 | Performance | /services/roof-rejuvenation | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-365 | Performance | /services/roof-repair | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-367 | Performance | /services/roof-replacement | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-368 | Performance | /services/roof-replacement | Performance score below target | P2 | 2026-07-21 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-369 | Performance | /services/solar-contractor | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-369 | Performance | /services/solar-contractor | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
 | P-370 | Performance | /services/solar-contractor | Performance score below target | P2 | 2026-06-08 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-371 | Performance | /blog/roof-rejuvenation-cost-frederick-md | LCP above threshold | P2 | 2026-08-03 | — | closed (2026-11-22: resolved — not present in this run's results) |
 | P-371 | Performance | /blog/roof-rejuvenation-cost-frederick-md | LCP above threshold | P2 | 2026-08-03 | — | closed (2026-08-10: resolved — not present in this run) |
 | P-372 | Performance | /blog/roof-rejuvenation-cost-frederick-md | Performance score below target | P2 | 2026-08-03 | — | closed (2026-08-10: resolved — not present in this run) |
+| P-373 | Performance | /blog/best-roofing-contractors-in-frederick-md | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-373 | Performance | /blog/best-roofing-contractors-in-frederick-md | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-09-09: resolved — not present in this run's results) |
 | P-375 | Performance | /blog/roof-rejuvenation-vs-replacement-frederick-md | LCP above threshold | P1 | 2026-07-21 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-377 | Performance | /blog/when-to-get-roof-rejuvenation-frederick-md | LCP above threshold | P1 | 2026-07-21 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-379 | Performance | /blog/what-is-roof-rejuvenation | LCP above threshold | P2 | 2026-07-21 | — | closed (2026-09-14: resolved — not present in this run's results) |
 | P-381 | Performance | /blog/why-attic-ventilation-matters-in-summer-frederick-md | LCP above threshold | P2 | 2026-07-21 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-384 | Performance | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Performance score below target | P2 | 2026-07-21 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-386 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-386 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-388 | Performance | /blog/preparing-your-roof-for-summer-storms-in-frederick-md | LCP above threshold | P2 | 2026-06-24 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-391 | Performance | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | LCP above threshold | P1 | 2026-06-24 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
 | P-395 | Performance | /service-areas/reston-va | LCP above threshold | P2 | 2026-06-08 | — | closed (2026-08-09: not present in this run) |
+| P-397 | Performance | /faqs | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-09-14: resolved — not present in this run's results) |
 | P-398 | Performance | /services/metal-roofing | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-399 | Performance | /services/metal-roofing | Performance score below target | P2 | 2026-08-09 | — | closed (2026-08-10: resolved — not present in this run) |
-| P-401 | Performance | /services/storm-damage-restoration | Performance score below target | P2 | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
-| P-402 | Performance | /blog/how-much-do-new-gutters-cost-maryland | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-400 | Performance | /services/storm-damage-restoration | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
 | P-404 | Performance | /blog/how-long-do-gutters-last | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-10: resolved — not present in this run) |
 | P-405 | Performance | /blog/how-long-do-gutters-last | Performance score below target | P2 | 2026-08-09 | — | closed (2026-08-10: resolved — not present in this run) |
 | P-406 | Performance | /blog/roof-replacement-tax-credit-2026 | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-407 | Performance | /blog/roof-replacement-tax-credit-2026 | Performance score below target | P2 | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-408 | Performance | /blog/summer-roof-inspection-checklist-frederick-md | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-409 | Performance | /blog/summer-roof-inspection-checklist-frederick-md | Performance score below target | P2 | 2026-08-09 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-410 | Performance | /blog/roof-repair-frederick-md | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-410 | Performance | /blog/roof-repair-frederick-md | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-411 | Performance | /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-413 | Performance | /service-areas/chambersburg-pa | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-09-09: resolved — not present in this run's results) |
 | P-414 | Performance | /service-areas/frederick-md | LCP above threshold | P2 | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-416 | Performance | /projects | LCP above threshold | P2 | 2026-08-10 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-417 | Performance | /services/gutter-installation | LCP above threshold | P2 | 2026-08-10 | — | closed (2026-11-22: resolved — not present in this run's results) |
 | P-417 | Performance | /services/gutter-installation | LCP above threshold | P2 | 2026-08-10 | — | closed (2026-08-17: resolved — not present in this run) |
 | P-418 | Performance | /careers | LCP above threshold | P1 | 2026-08-17 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-419 | Performance | /privacy-policy | LCP above threshold | P1 | 2026-08-17 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-419 | Performance | /privacy-policy | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-421 | Performance | /services/metal-roofing | Performance score below target | P2 | 2026-08-17 | — | closed (2026-09-11: resolved — not present in this run's results) |
 | P-423 | Performance | /blog/how-long-do-gutters-last | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-425 | Performance | /blog/roof-rejuvenation-cost-frederick-md | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-427 | Performance | /blog/author/tyler-schisler | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-428 | Performance | /blog/author/tyler-schisler | Performance score below target | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
 | P-429 | Performance | /service-areas/reston-va | LCP above threshold | P2 | 2026-08-17 | — | closed (2026-08-17: resolved — not present in this run) |
-| S-001 | SEO | lib/utils.ts:22 | SITE_URL typo: "shumakeroofing.com" missing 'er' — may corrupt canonical URL generation | P2 | 2026-05-21 | — | closed |
-| S-002 | SEO | /robots.txt | Sitemap directive uses no-www (shumakerroofing.com) while canonical domain is www.shumakerroofing.com | P2 | 2026-05-21 | — | closed |
-| S-003 | SEO | / | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
-| S-004 | SEO | /services | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
-| S-005 | SEO | /blog | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
-| S-006 | SEO | /contact | No JSON-LD schema detected | P2 | 2026-05-21 | — | closed |
-| S-007 | SEO | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Article/BlogPosting JSON-LD schema not confirmed | P2 | 2026-05-21 | — | closed |
-| S-008 | SEO | Multiple live pages | Meta description, canonical, og tags not verifiable via automated check — manual review needed | P2 | 2026-05-21 | — | closed |
-| S-009 | SEO | / | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
-| S-010 | SEO | /about | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-011 | SEO | /services | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-012 | SEO | /blog | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-013 | SEO | /contact | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-014 | SEO | /book-appointment | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-015 | SEO | /service-areas/ | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-016 | SEO | /service-areas/chambersburg-pa | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
-| S-017 | SEO | /service-areas/frederick-md | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
-| S-018 | SEO | /service-areas/hagerstown-md | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
-| S-019 | SEO | /service-areas/reston-va | Missing og:image meta tag | P2 | 2026-06-08 | — | closed |
-| S-020 | SEO | /about | No JSON-LD schema detected | P2 | 2026-06-08 | — | closed |
-| S-021 | SEO | /service-areas/ | No JSON-LD schema detected | P2 | 2026-06-08 | — | closed |
-| S-022 | SEO | /blog/roof-replacement-tax-credit-2026-what-homeowners-need-to-know | Duplicate content/title vs. linked-but-unsitemapped /blog/roof-replacement-tax-credit-2026 | P2 | 2026-06-08 | — | closed |
-| S-023 | SEO | /blog/the-best-roofing-contractors-in-frederick-md-why-shumaker-roofing-is-your-1-choice | Duplicate content/title vs. linked-but-unsitemapped /blog/best-roofing-contractors-in-frederick-md | P2 | 2026-06-08 | — | closed |
-| S-024 | SEO | /blog/three-common-winter-roof-damage-issues-how-to-prevent-them | Duplicate content/title vs. linked-but-unsitemapped /blog/common-winter-roof-damage-issues-and-how-to-prevent-them | P2 | 2026-06-08 | — | closed |
-| S-025 | SEO | /blog/roof-replacement-tax-credit-2026-what-homeowners-need-to-know | Orphaned page — zero inbound internal links | P2 | 2026-06-08 | — | closed |
-| S-026 | SEO | /blog/the-best-roofing-contractors-in-frederick-md-why-shumaker-roofing-is-your-1-choice | Orphaned page — zero inbound internal links | P2 | 2026-06-08 | — | closed |
-| S-027 | SEO | /blog/three-common-winter-roof-damage-issues-how-to-prevent-them | Orphaned page — zero inbound internal links | P2 | 2026-06-08 | — | closed |
-| S-028 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | Sitemap `<loc>` resolves to 404 — stale slug, no matching Sanity document | P1 | 2026-06-24 | — | closed |
-| S-029 | SEO | /careers | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
-| S-030 | SEO | /faqs | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
-| S-031 | SEO | /projects | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
-| S-032 | SEO | /testimonials | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
-| S-033 | SEO | /roofs-for-heroes | Live page absent from sitemap.xml | P2 | 2026-06-24 | — | closed |
-| S-034 | SEO | /services/commercial-flat-and-low-slope-roofing-restoration | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-035 | SEO | /services/gutter-installation | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-036 | SEO | /services/residential-roofing | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-037 | SEO | /services/roof-rejuvenation | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-038 | SEO | /services/roof-repair | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-039 | SEO | /services/roof-replacement | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-040 | SEO | /services/skylight-installation | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-041 | SEO | /services/solar-contractor | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-042 | SEO | /services/storm-damage-restoration | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-043 | SEO | /blog/skylight-repair-vs-replacement-how-to-decide-save-money | Missing og:image meta tag | P2 | 2026-06-24 | — | closed (2026-08-03: og tag now present) |
-| S-044 | SEO | /blog/best-roofing-contractors-in-frederick-md | Missing og:image meta tag | P2 | 2026-06-24 | — | closed (2026-08-03: og tag now present) |
-| S-045 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | No canonical tag present (404 page) | P2 | 2026-06-24 | — | closed |
-| S-046 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | noindex detected — logged only, no action taken | INFO | 2026-06-24 | — | closed |
-| S-047 | SEO | /blog/how-maryland-s-summer-heat-affects-roofs-in-frederick-md | Orphaned — zero inbound internal links | P2 | 2026-06-24 | — | closed |
-| S-048 | SEO | /careers | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-049 | SEO | /faqs | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-050 | SEO | /projects | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-051 | SEO | /testimonials | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-052 | SEO | /roofs-for-heroes | Missing og:image meta tag | P2 | (see prior log) | — | closed (2026-08-03: og:image tag now present) |
-| S-053 | SEO | /testimonials | No JSON-LD schema block detected | P2 | 2026-06-28 | — | closed (2026-07-03: added WebPage+BreadcrumbList @graph schema) |
-| S-054 | SEO | /roofs-for-heroes | No JSON-LD schema block detected | P2 | 2026-06-28 | — | closed (2026-07-03: added WebPage+BreadcrumbList @graph schema) |
-| S-055 | SEO | /testimonials | Orphaned page — zero inbound internal links | P2 | 2026-06-28 | — | closed (2026-07-03: homepage already had a static "Read More Testimonials" link; added to Footer Quick Links too) |
-| S-056 | SEO | /roofs-for-heroes | Orphaned page — zero inbound internal links | P2 | 2026-06-28 | — | closed (2026-07-03: root cause was the only link living inside the navbar's client-side hover dropdown, absent from server-rendered HTML; added a static link in Footer Quick Links) |
-| S-057 | SEO | /blog/roof-repair-frederick-md | Missing og:image meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
-| S-058 | SEO | /blog/maryland-roof-rejuvenation-contractor-frederick-md | Missing og:description meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
-| S-059 | SEO | /blog/when-to-get-roof-rejuvenation-frederick-md | Missing og:description meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
-| S-060 | SEO | /blog/roof-replacement-tax-credit-2026 | Missing og:description meta tag | P2 | 2026-08-03 | — | closed (2026-08-04: resolved — og:description tag IS present this run (correct multi-line-aware parsing). Same caveat as S-077/078.) |
-| S-061 | SEO | /blog/summer-roof-inspection-checklist-frederick-md | Missing og:description meta tag | P2 | 2026-08-03 | — | closed (2026-08-04: resolved — og:description tag IS present this run (correct multi-line-aware parsing). Same caveat as S-077/078.) |
-| S-062 | SEO | /blog/why-attic-ventilation-matters-in-summer-frederick-md | Missing og:description meta tag | P2 | 2026-07-21 | — | closed (2026-08-03: og tag now present) |
-| S-063 | SEO | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | Keyword cannibalization vs. two sibling "summer heat damage" posts | P2 | 2026-07-21 | — | closed (2026-08-04: resolved (2026-08-03: confirmed independently by content-auditor's audit-findings-log.md — 'summer heat damage' cluster fully cross-linked, no retitling needed; commit 5c3d25d)) |
-| S-064 | SEO | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | Keyword cannibalization vs. sibling posts; duplicate og:image with /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | P2 | 2026-07-21 | — | closed (2026-08-04: resolved (2026-08-03: confirmed independently by content-auditor's audit-findings-log.md — cluster cross-linked, duplicate og:image no longer an open issue)) |
-| S-065 | SEO | /blog/signs-of-summer-heat-damage-on-your-roof-in-frederick-md | Keyword cannibalization vs. sibling posts; duplicate og:image with /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | P2 | 2026-07-21 | — | closed (2026-08-04: resolved (2026-08-03: confirmed independently by content-auditor's audit-findings-log.md — cluster cross-linked, duplicate og:image no longer an open issue)) |
-| S-066 | SEO | /blog/when-to-get-roof-rejuvenation-frederick-md | Title/og:title has a trailing space — cosmetic Sanity data defect | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
-| S-067 | SEO | /blog/maryland-roof-rejuvenation-contractor-frederick-md | Meta description has leading whitespace | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
-| S-068 | SEO | /blog/why-attic-ventilation-matters-in-summer-frederick-md | Meta description has leading whitespace | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
-| S-069 | SEO | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | Title has a trailing space — cosmetic Sanity data defect | P2 | (see prior log) | — | closed (2026-08-03: whitespace defect fixed, title/description now clean) |
-| S-070 | SEO | /privacy-policy | Live page absent from sitemap.xml | P2 | 2026-08-03 | — | closed (2026-08-03: now present in sitemap.xml (commit a1b369e)) |
-| S-071 | SEO | /terms-and-conditions | Live page absent from sitemap.xml | P2 | 2026-08-03 | — | closed (2026-08-03: now present in sitemap.xml (commit a1b369e)) |
-| S-072 | SEO | /blog/the-best-roofing-contractors-in-frederick-md-why-shumaker-roofing-is-your-1-choice | Orphaned — zero inbound internal links (stale sitemap entry that 308-redirects to its own canonical target /blog/best-roofing-contractors-in-frederick-md) | P2 | (see prior log) | — | closed (2026-08-03: URL removed from sitemap.xml entirely — no longer trackable, redirects cleanly to canonical target) |
-| S-073 | SEO | /privacy-policy | Missing og:image meta tag | P2 | 2026-08-03 | — | closed (2026-08-03: og:image tag now present (commit a1b369e)) |
-| S-074 | SEO | /terms-and-conditions | Missing og:image meta tag | P2 | 2026-08-03 | — | closed (2026-08-03: og:image tag now present (commit a1b369e)) |
-| S-075 | SEO | /privacy-policy | No JSON-LD schema block detected | P2 | 2026-08-03 | — | closed (2026-08-03: JSON-LD schema block now present (commit a1b369e)) |
-| S-076 | SEO | /terms-and-conditions | No JSON-LD schema block detected | P2 | 2026-08-03 | — | closed (2026-08-03: JSON-LD schema block now present (commit a1b369e)) |
-| S-077 | SEO | /blog/roof-replacement-tax-credit-2026 | Missing meta description | P1 | 2026-08-03 | — | closed (2026-08-04: resolved — meta description tag IS present this run (correct multi-line-aware parsing); prior 'missing' was a false negative from line-based HTML parsing. Content still has cosmetic trailing-newline defect and may be showing stale pre-fix ISR cache — see technical-seo.md caveat.) |
-| S-078 | SEO | /blog/summer-roof-inspection-checklist-frederick-md | Missing meta description | P1 | 2026-08-03 | — | closed (2026-08-04: resolved — meta description tag IS present this run (correct multi-line-aware parsing); prior 'missing' was a false negative. Same caveat as S-077 — see technical-seo.md.) |
-| S-080 | SEO | /blog/how-long-do-gutters-last | noindex detected — logged only, no action taken | INFO | 2026-08-09 | — | closed (2026-08-17: resolved — not present in this run) |
+| P-430 | Performance | / | CLS above threshold | P2 | 2026-08-17 | — | closed (2026-08-28: resolved — clean in this run's PageSpeed sweep) |
+| P-431 | Performance | /about | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-432 | Performance | /blog | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-433 | Performance | /blog/how-long-do-gutters-last | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-434 | Performance | /blog/how-much-do-new-gutters-cost-maryland | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-436 | Performance | /blog/roof-replacement-tax-credit-2026 | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-437 | Performance | /blog/what-to-expect-roof-rejuvenation-frederick-md | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-439 | Performance | /blog/why-attic-ventilation-matters-in-summer-frederick-md | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-440 | Performance | /careers | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-441 | Performance | /projects | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-442 | Performance | /service-areas/frederick-md | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-443 | Performance | /service-areas/hagerstown-md | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-445 | Performance | /service-areas/reston-va | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-446 | Performance | /services | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-447 | Performance | /services/gutter-installation | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-448 | Performance | /services/metal-roofing | LCP above threshold | P2 | 2026-08-28 | — | closed (2026-09-09: resolved — not present in this run's results) |
+| P-449 | Performance | /services/residential-roofing | LCP above threshold | P1 | 2026-08-28 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-451 | Performance | /services/storm-damage-restoration | Performance score below target | P2 | 2026-08-28 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-452 | Performance | /about | CLS above threshold | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-453 | Performance | /blog | CLS above threshold | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-454 | Performance | /roofs-for-heroes | LCP above threshold | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-455 | Performance | /terms-and-conditions | Performance score below target | P2 | 2026-09-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-456 | Performance | /services/roof-replacement | LCP above threshold | P2 | 2026-09-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-462 | Performance | /blog/how-marylands-summer-heat-affects-roofs-in-frederick-md | LCP above threshold | P1 | 2026-09-09 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-463 | Performance | /blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them | LCP above threshold | P2 | 2026-09-09 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-464 | Performance | /blog/author/tyler-schisler | LCP above threshold | P1 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-465 | Performance | /blog/author/tyler-schisler | Performance score below target | P2 | 2026-09-09 | — | closed (2026-09-11: resolved — not present in this run's results) |
+| P-466 | Performance | /contact | LCP above threshold | P2 | 2026-09-09 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-467 | Performance | /faqs | CLS above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-468 | Performance | /blog/replacing-gutters-with-new-roof-frederick-md | LCP above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-469 | Performance | /blog/replacing-gutters-with-new-roof-frederick-md | CLS above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-470 | Performance | /blog/how-summer-heat-slowly-damages-asphalt-shingles-in-maryland | CLS above threshold | P2 | 2026-09-11 | — | closed (2026-09-14: resolved — not present in this run's results) |
+| P-471 | Performance | /services/metal-roofing | CLS above threshold | P2 | 2026-09-14 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-472 | Performance | /services/siding | LCP above threshold | P1 | 2026-09-14 | — | closed (2026-11-22: resolved — not present in this run's results) |
+| P-473 | Performance | /blog/roof-rejuvenation-vs-replacement-frederick-md | CLS above threshold | P2 | 2026-09-14 | — | closed (2026-11-22: resolved — not present in this run's results) |

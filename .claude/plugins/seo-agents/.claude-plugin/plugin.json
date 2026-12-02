@@ -1,7 +1,7 @@
 {
   "name": "seo-agents",
   "description": "SEO pipeline agents for Shumaker Roofing: project manager, keyword researcher, writer, QA, content updater, competitor researcher, content auditor, and rank tracker",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Shumaker Roofing"
   }
