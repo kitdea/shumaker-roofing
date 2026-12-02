@@ -1,0 +1,103 @@
+
+> shumaker-roofing@0.1.0 build
+> next build
+
+▲ Next.js 16.3.4 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.mjs took 11ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.3s
+  Running TypeScript ...
+  Finished TypeScript in 3.2s ...
+  Collecting page data using 19 workers ...
+(node:37997) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38076) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38047) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38007) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38025) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37971) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38032) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38059) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37959) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38062) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38069) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37983) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37965) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38019) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37977) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37999) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38038) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38013) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 19 workers (0/62) ...
+  Generating static pages using 19 workers (15/62) 
+  Generating static pages using 19 workers (30/62) 
+  Generating static pages using 19 workers (46/62) 
+✓ Generating static pages using 19 workers (62/62) in 546ms
+  Finalizing page optimization ...
+
+Route (app)                                                        Revalidate  Expire
+┌ ○ /                                                                      1h      1y
+├ ○ /_not-found
+├ ○ /about                                                                 1h      1y
+├ ○ /blog                                                                  1h      1y
+├   /blog/[slug]
+│ ├ ● /blog/why-attic-ventilation-matters-in-summer-frederick-md           1h      1y
+│ ├ ● /blog/roof-rejuvenation-vs-replacement-frederick-md                  1h      1y
+│ ├ ● /blog/roof-rejuvenation-cost-frederick-md                            1h      1y
+│ └ ● [+18 more paths]
+├   /blog/author/[slug]
+│ └ ● /blog/author/tyler-schisler                                          1h      1y
+├ ○ /book-appointment                                                      1h      1y
+├ ○ /careers                                                               1h      1y
+├ ○ /contact                                                               1h      1y
+├ ○ /faqs                                                                  1h      1y
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /privacy-policy
+├ ○ /projects                                                              1h      1y
+├ ○ /robots.txt
+├ ○ /roofs-for-heroes                                                      1h      1y
+├ ○ /service-areas                                                         1h      1y
+├   /service-areas/[slug]
+│ ├ ● /service-areas/chambersburg-pa                                       1h      1y
+│ ├ ● /service-areas/frederick-md                                          1h      1y
+│ ├ ● /service-areas/hagerstown-md                                         1h      1y
+│ └ ● /service-areas/reston-va                                             1h      1y
+├ ○ /services                                                              1h      1y
+├   /services/[slug]
+│ ├ ● /services/chimney-maintenance                                        1h      1y
+│ ├ ● /services/commercial-flat-and-low-slope-roofing-restoration          1h      1y
+│ ├ ● /services/gutter-installation                                        1h      1y
+│ └ ● [+11 more paths]
+├ ○ /sitemap.xml                                                           1h      1y
+├ ○ /studio/[[...tool]]
+├ ○ /terms-and-conditions
+├ ○ /testimonials                                                          1h      1y
+└ ○ /thank-you                                                             1h      1y
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+BUILD_EXIT=0

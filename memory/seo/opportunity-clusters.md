@@ -36,7 +36,7 @@ owner.
 |---------|-----|----------|--------|--------|-------|-------------|--------|------|
 | gutter-install-recovery | New content | 3 | 4,030 | 5/2/4/3/4 | 18/25 | services/gutter-installation | open | 2026-08-05 |
 | free-estimate-landing | New content | 2 | 180 | 5/2/2/5/4 | 18/25 | new: /free-estimate | open | 2026-08-05 |
-| commercial-roofing-frederick | Quick win | 4 | 340 | 5/3/2/4/4 | 18/25 | services/commercial-flat-and-low-slope-roofing-restoration | open | 2026-08-05 |
+| commercial-roofing-frederick | Quick win | 4 | 340 | 5/3/2/4/4 | 18/25 | services/commercial-flat-and-low-slope-roofing-restoration | in-progress | 2026-08-05 |
 | storm-damage-frederick | Quick win | 3 | 170 | 5/3/2/4/4 | 18/25 | services/storm-damage-restoration | open | 2026-08-05 |
 | flat-roof-frederick | Quick win | 2 | 100 | 5/2/1/5/4 | 17/25 | services/commercial-flat-and-low-slope-roofing-restoration | open | 2026-08-05 |
 | emergency-roof-repair | New content | 1 | 50 | 5/1/1/5/4 | 16/25 | new: /blog/emergency-roof-repair-frederick-md | open | 2026-08-05 |
@@ -60,7 +60,7 @@ owner.
 | roof-gable-explainer | Authority play | 3 | 1,040 | 2/1/3/3/4 | 13/25 | new: /blog/what-is-a-roof-gable | open | 2026-11-16 |
 | national-roof-repair-head-terms | Authority play | 6 | 35,680 | 2/1/5/1/2 | 11/25 | — (demoted, see CONFLICT) | open | 2026-11-16 |
 | winter-roofing | New content | 15 | 1,250 | 4/1/4/5/4 | 18/25 | blog/three-common-winter-roof-damage-issues-and-how-to-prevent-them (exists, ranks for nothing) + new: /blog/can-roofs-be-replaced-in-winter-maryland | open | 2026-11-17 |
-| flat-roof-frederick | Quick win | 5 | 250 | 5/3/1/5/4 | 18/25 | services/commercial-flat-and-low-slope-roofing-restoration | open | 2026-11-17 |
+| flat-roof-frederick | Quick win | 5 | 250 | 5/3/1/5/4 | 18/25 | services/commercial-flat-and-low-slope-roofing-restoration | in-progress | 2026-11-17 |
 | frederick-head-terms | New content | 9 | 2,150 | 5/2/4/2/3 | 16/25 | service-areas/frederick-md | open | 2026-11-17 |
 | roofing-materials-maryland | New content | 16 | 7,920 | 3/1/5/4/3 | 16/25 | new: /blog/synthetic-slate-roofing-pros-cons-maryland | open | 2026-11-17 |
 | md-location-expansion | Authority play | 12 | 750 | 4/1/3/5/2 | 15/25 | new: /service-areas/{damascus,urbana,myersville,carroll-county,montgomery-county,ellicott-city} | open | 2026-11-17 |

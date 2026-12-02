@@ -42,6 +42,21 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/stop-rain-noise-on-flat-roofs-top-quiet-roofing-tips',
+        destination: '/services/commercial-flat-and-low-slope-roofing-restoration',
+        permanent: true,
+      },
+      {
+        source: '/why-gravel-on-flat-roofs-powerful-benefits-unveiled',
+        destination: '/services/commercial-flat-and-low-slope-roofing-restoration',
+        permanent: true,
+      },
+      {
+        source: '/how-often-should-you-recoat-your-flat-roof',
+        destination: '/services/commercial-flat-and-low-slope-roofing-restoration',
+        permanent: true,
+      },
+      {
         source: '/author/tyler/page/:page',
         destination: '/blog/author/tyler-schisler',
         permanent: true,
@@ -172,6 +187,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/roof-age-impact-on-insurance-a-comprehensive-guide',
+        destination: '/services/storm-damage-restoration',
+        permanent: true,
+      },
+      {
         source: '/services/siding-installation',
         destination: '/services/siding',
         permanent: true,
@@ -214,6 +234,11 @@ const nextConfig = {
       {
         source: '/roofers-blog-frederick-md',
         destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/how-do-you-fix-an-uneven-roof',
+        destination: '/services/roof-repair',
         permanent: true,
       },
       {
@@ -320,11 +345,6 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/the-7-main-parts-of-a-metal-roof',
-        destination: '/blog',
-        permanent: true,
-      },
-      {
         source: '/roof-rejuvenation-cost-guide-factors-estimates-explained',
         destination: '/blog/roof-rejuvenation-cost-frederick-md',
         permanent: true,
@@ -341,12 +361,52 @@ const nextConfig = {
       },
       {
         source: '/what-is-the-cost-of-installing-soffit-ridge-and-roof-vents',
-        destination: '/blog',
+        destination: '/blog/why-attic-ventilation-matters-in-summer-frederick-md',
         permanent: true,
       },
       {
-        source: '/which-should-be-done-first-siding-windows-or-roofing',
-        destination: '/blog',
+        source: '/landmark-vs-landmark-pro-which-certainteed-shingle-is-better',
+        destination: '/services/roof-replacement',
+        permanent: true,
+      },
+      {
+        source: '/are-roof-shingles-toxic',
+        destination: '/services/roof-replacement',
+        permanent: true,
+      },
+      {
+        source: '/are-certainteed-shingles-good',
+        destination: '/services/roof-replacement',
+        permanent: true,
+      },
+      {
+        source: '/building-an-affordable-roof-best-budget-designs-and-materials',
+        destination: '/services/roof-replacement',
+        permanent: true,
+      },
+      {
+        source: '/is-it-possible-to-remove-and-reuse-roof-shingles',
+        destination: '/services/roof-replacement',
+        permanent: true,
+      },
+      {
+        source: '/3-things-to-know-about-ice-and-water-shield-on-a-roof',
+        destination: '/services/roof-replacement',
+        permanent: true,
+      },
+      {
+        source: '/common-residential-roof-pitches',
+        destination: '/services/residential-roofing',
+        permanent: true,
+      },
+      {
+        source: '/what-to-do-with-the-ceiling-after-removing-skylights',
+        destination: '/services/skylight-installation',
+        permanent: true,
+      },
+      {
+        source: '/skylight-condensation-common-pitfalls-and-how-to-avoid-them',
+        destination: '/services/skylight-installation',
         permanent: true,
       },
       {
@@ -365,12 +425,27 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/why-you-should-hire-a-licensed-certified-roofing-contractor',
+        destination: '/blog/best-roofing-contractors-in-frederick-md',
+        permanent: true,
+      },
+      {
         source: '/blog/roof-repair-in-frederick-md-fast-reliable',
         destination: '/blog/roof-repair-frederick-md',
         permanent: true,
       },
       {
         source: '/blog/roof-replacement-tax-credit-2026-what-homeowners-need-to-know',
+        destination: '/blog/roof-replacement-tax-credit-2026',
+        permanent: true,
+      },
+      {
+        source: '/roof-replacement-tax-credit-2025',
+        destination: '/blog/roof-replacement-tax-credit-2026',
+        permanent: true,
+      },
+      {
+        source: '/roof-replacement-tax-credit-2026',
         destination: '/blog/roof-replacement-tax-credit-2026',
         permanent: true,
       },
@@ -541,11 +616,6 @@ const nextConfig = {
       },
       {
         source: '/need-pro-shingle-replacement-contractors-quick-guide',
-        destination: '/blog',
-        permanent: true,
-      },
-      {
-        source: '/certainteed-solar-panels-the-complete-review',
         destination: '/blog',
         permanent: true,
       },
@@ -750,12 +820,27 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/should-you-cover-your-roof-vent-pipe-pros-cons-guide',
+        destination: '/blog/why-attic-ventilation-matters-in-summer-frederick-md',
+        permanent: true,
+      },
+      {
         source: '/what-is-the-purpose-of-roof-installation',
         destination: '/services/roof-installation',
         permanent: true,
       },
       {
         source: '/the-best-type-of-gutters-for-no-clean-convenience',
+        destination: '/services/gutter-installation',
+        permanent: true,
+      },
+      {
+        source: '/do-i-need-gutters-around-my-whole-house',
+        destination: '/services/gutter-installation',
+        permanent: true,
+      },
+      {
+        source: '/does-a-flat-roof-need-gutters-a-comprehensive-guide',
         destination: '/services/gutter-installation',
         permanent: true,
       },
@@ -767,6 +852,11 @@ const nextConfig = {
       // Old service path
       {
         source: '/durability-of-metal-roofing',
+        destination: '/services/metal-roofing',
+        permanent: true,
+      },
+      {
+        source: '/the-7-main-parts-of-a-metal-roof',
         destination: '/services/metal-roofing',
         permanent: true,
       },
@@ -785,10 +875,60 @@ const nextConfig = {
         destination: '/services/roof-repair',
         permanent: true,
       },
+      {
+        source: '/how-to-fix-a-sagging-roof-without-replacement-expert-tips',
+        destination: '/services/roof-repair',
+        permanent: true,
+      },
+      {
+        source: '/how-long-can-a-roof-leak-go-unnoticed',
+        destination: '/services/roof-repair',
+        permanent: true,
+      },
+      {
+        source: '/why-is-my-roof-still-leaking-after-repair',
+        destination: '/services/roof-repair',
+        permanent: true,
+      },
+      {
+        source: '/roof-tarping-costs-in-2025-how-much-should-you-budget',
+        destination: '/services/roof-repair',
+        permanent: true,
+      },
+      {
+        source: '/is-your-ceiling-hiding-water-damage-6-signs-to-check-now',
+        destination: '/services/roof-repair',
+        permanent: true,
+      },
+      {
+        source: '/do-roofers-need-to-enter-your-home-for-roofing-repairs',
+        destination: '/services/roof-repair',
+        permanent: true,
+      },
       // Legacy pre-Sanity-migration URLs still pulling GA4 traffic (P-030)
       {
         source: '/13-tips-to-find-the-right-siding-contractor',
         destination: '/services/siding',
+        permanent: true,
+      },
+      {
+        source: '/which-should-be-done-first-siding-windows-or-roofing',
+        destination: '/services/siding',
+        permanent: true,
+      },
+      {
+        source: '/roofing-nails-vs-siding-nails-whats-the-difference',
+        destination: '/services/siding',
+        permanent: true,
+      },
+      {
+        source: '/how-to-put-new-siding-on-a-garage',
+        destination: '/services/siding',
+        permanent: true,
+      },
+      {
+        source: '/certainteed-solar-panels-the-complete-review',
+        destination: '/services/solar-contractor',
         permanent: true,
       },
       {
@@ -798,6 +938,16 @@ const nextConfig = {
       },
       {
         source: '/best-types-of-roof-vents-understanding-attic-ventilation',
+        destination: '/blog/why-attic-ventilation-matters-in-summer-frederick-md',
+        permanent: true,
+      },
+      {
+        source: '/is-attic-fan-necessary-with-ridge-vents',
+        destination: '/blog/why-attic-ventilation-matters-in-summer-frederick-md',
+        permanent: true,
+      },
+      {
+        source: '/how-to-repair-a-roof-vent-leak',
         destination: '/blog/why-attic-ventilation-matters-in-summer-frederick-md',
         permanent: true,
       },
@@ -832,7 +982,12 @@ const nextConfig = {
         destination: '/services/skylight-installation',
         permanent: true,
       },
-      // Legacy 404 cleanup, "Window A" batch (AUD-1005-01).
+      {
+        source: '/pros-and-cons-of-solar-tubes',
+        destination: '/services/skylight-installation',
+        permanent: true,
+      },
+      // Legacy 404 cleanup
       // The two URLs with no matching content (/the-ideal-roof-color-for-tropical-climates,
       // /roofing-nails-a-complete-guide-to-types) are intentionally NOT redirected —
       // they return HTTP 410 Gone from proxy.ts instead.
@@ -843,6 +998,11 @@ const nextConfig = {
       },
       {
         source: '/roof-repair-in-boyds-md',
+        destination: '/service-areas/frederick-md',
+        permanent: true,
+      },
+      {
+        source: '/roofers-in-ballerger-creek-md',
         destination: '/service-areas/frederick-md',
         permanent: true,
       },

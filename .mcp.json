@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ga4-seo": {
+      "command": "uvx",
+      "args": ["ga4-seo-mcp", "--toolsets", "gsc,data"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "/home/kldl/.hermes/google_token_ga4.json"
+      }
+    }
+  }
+}

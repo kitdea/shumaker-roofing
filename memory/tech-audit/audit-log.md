@@ -182,3 +182,43 @@
 - Open P1 issues: 7
 - Open P2 issues: 81
 - Note: PSI lab data again showed the recurring bimodal-LCP infra-congestion signature (sweep 1: 51/52 URLs failing). Ran the full 3-sweep protocol; 6 URLs confirmed consistently high LCP across all 3 sweeps with no low reading (privacy-policy, terms-and-conditions, services/siding, blog/what-to-expect-roof-rejuvenation-frederick-md, blog/when-to-get-roof-rejuvenation-frederick-md, blog/best-roofing-contractors-in-frederick-md) — see performance-report.md. `/contact`, flagged in prior runs for severe 11-19s LCP, did NOT confirm this run (lowest-of-3 was 3151ms, only 1/3 sweeps hit the congested band) — downgraded P1→P2; worth a manual spot-check given its history rather than treating as fully resolved.
+
+## 2026-11-22 21:34 UTC
+- URLs checked: 54
+- Health findings: 6 total (1 new, 4 resolved)
+- SEO findings: 1 total (0 new, 1 resolved)
+- Performance findings: 54 total (2 new, 29 resolved, 4 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 1
+- Open P2 issues: 60
+- Sitemap grew 52 → 54 URLs (new: /services/windows, /blog/gutter-repair-vs-replacement). Last run was 2026-09-14, 69 days earlier.
+- Health: 3 services (metal-roofing, residential-roofing, roof-replacement) and siding now have servicesImage (H-047, H-019, H-022, H-052 resolved). New gap: /services/windows missing servicesImage (H-053). Still missing: skylight-installation, solar-contractor, storm-damage-restoration servicesImage; how-long-do-gutters-last and replacing-gutters-with-new-roof featuredImage.
+- SEO: S-086 (/projects LocalBusiness telephone) resolved. S-085 (og:image on replacing-gutters post) still open. No noindex tags.
+- Performance data quality: sweep 1 had 53/54 URLs failing with bimodal LCP; sweeps 2+3 ran concurrently and returned identical (PSI-cached) values, so only two independent readings per URL. Working dataset = lowest-LCP reading. Only /blog/roof-rejuvenation-vs-replacement-frederick-md is confirmed >4000ms in every reading (P-435, open since 2026-08-28). 4 stable Performance findings were reopened per Step A.2 (P-335, P-336, P-383, P-396) and carry their original First Seen, so they display as STALE even though they were absent for a while.
+- Note: the P1 count dropped 7 → 1 largely because previously-flagged pages read clean in at least one sweep this time; treat as improvement-or-noise, not verified fixes.
+
+## 2026-11-22 22:30 UTC
+- URLs checked: 54
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 53 total (0 new, 8 resolved, 7 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 1
+- Open P2 issues: 59
+- Second run on the same UTC date (previous run 21:34 UTC). Sitemap unchanged at 54 URLs; all 200, 0 hops; Health/SEO/GSC identical to the previous run.
+- Performance: two *sequential* PSI sweeps, 54/54 responses each, 0 identical readings between sweeps (sweep 1: 16 URLs LCP>4000ms; sweep 2: 4). No URL was >4000ms in both. Working dataset = lowest-LCP reading per URL. P-435 (`/blog/roof-rejuvenation-vs-replacement-frederick-md`, last run's only P1) now reads 2101/2326ms LCP, so it is closed — treat as noise-or-improvement, not a verified fix.
+- Only open P1 now: P-325 `/book-appointment` CLS above threshold — severity moved P2 → P1 in place (working reading 0.421; other sweep 0.214, so volatile). Open 167 days, stale.
+- Tooling: run via `.logs/ta-scripts/{audit,psi,merge}.py` (gitignored). The first merge attempt keyed Health/SEO rows by absolute URL instead of path and minted junk IDs H-054..H-059 / S-087; caught and removed in the same run, original IDs (H-023/024/025/048/050/053, S-085) restored with First Seen intact.
+
+## 2026-11-24 00:40 UTC
+- URLs checked: 54
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 50 total (0 new, 10 resolved, 7 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 1
+- Open P2 issues: 56
+- Sitemap unchanged at 54 URLs; all 200, 0 hops. Health/SEO/GSC identical to the 2026-11-22 runs.
+- Performance: 2 full sequential PSI sweeps (54/54 each, 0 errors, 0 identical readings) + a targeted 3rd reading of the 6 URLs that were >4000ms LCP in both sweeps. Sweep 1 was very noisy (31 URLs >4000ms; sweep 2: 11). The 3rd reading cleared 5 of 6. Only `/blog/how-much-do-new-gutters-cost-maryland` (P-402, reopened; First Seen 2026-08-09) read >4000ms in all three (5371/8845/8827ms) — the sole open P1, stale 107 days.
+- P-325 `/book-appointment` CLS moved P1 → P2 in place (0.214 in both sweeps; the 0.421 reading from 11-22 did not repeat). Still open since 2026-06-08.
+- Data hygiene: findings.md already contained 13 duplicated IDs before this run (P-330, P-332, P-339, P-369, P-371, P-373, P-384, P-386, P-399, P-406, P-410, P-417, P-419 — an open row plus a closed copy, or two closed copies; present in the committed file, from the September runs' reopen path). Not touched this run; row-level counts above are exact.
