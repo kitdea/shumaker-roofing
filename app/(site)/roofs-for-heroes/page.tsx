@@ -302,7 +302,7 @@ export default async function RoofsForHeroesPage() {
                   variant="outline"
                   className="border-white text-white bg-transparent hover:bg-white/10 hover:text-primary hover:border-primary font-bold tracking-widest uppercase px-8 rounded-full text-sm transition-colors duration-200"
                 >
-                  <Link href="tel:+13018989706">
+                  <Link href="tel:+13016620533">
                     <Phone className="h-4 w-4 mr-2" />
                     Call Us Now
                   </Link>
