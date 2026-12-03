@@ -86,11 +86,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {children}
-        {/* CallRail number swapping. Must stay lazyOnload: swapping before React
-            finishes hydrating causes hydration error #418. */}
+        {/* CallRail number swapping. Keep afterInteractive so visitors see the
+            tracking number early. lazyOnload avoids React hydration error #418
+            but delays the swap, so quick calls go untracked. */}
         <Script
           src="https://cdn.callrail.com/companies/225471548/622609537a81b32b2734/12/swap.js"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
       </body>
     </html>
