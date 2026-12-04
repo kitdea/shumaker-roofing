@@ -1088,13 +1088,24 @@ const nextConfig = {
     ];
   },
   async headers() {
+    // GA4 / Google Ads send some measurement hits to the visitor's country
+    // Google domain (e.g. www.google.com.ph). CSP can't wildcard a TLD
+    // ("www.google.*" is invalid), so each one is listed. Add more here if
+    // Tag Assistant reports blocks from another country.
+    const googleCountryDomains = [
+      'com.ph', 'ca', 'co.in', 'com.pk', 'com.sg', 'co.uk', 'de', 'com.br',
+      'co.id', 'com.ng', 'com.bd', 'com.vn', 'com.hk', 'com.au', 'com.mx',
+    ]
+      .map((tld) => `https://www.google.${tld}`)
+      .join(' ');
+
     const csp = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms https://cdn.callrail.com https://js.callrail.com https://app.roofle.com https://link.msgsndr.com https://widgets.leadconnectorhq.com https://stcdn.leadconnectorhq.com https://services.leadconnectorhq.com https://backend.leadconnectorhq.com https://projectmapit.com https://veluxsolutions.com https://reputationhub.site",
       "style-src 'self' 'unsafe-inline' https://stcdn.leadconnectorhq.com https://fonts.bunny.net",
-      "img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://www.facebook.com https://*.google-analytics.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://c.clarity.ms https://c.bing.com https://projectmapit.com https://reputationhub.site https://widgets.leadconnectorhq.com https://assets.app.roofle.com https://app.roofle.com https://veluxsolutions.com",
+      `img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://www.facebook.com https://*.google-analytics.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://c.clarity.ms https://c.bing.com https://projectmapit.com https://reputationhub.site https://widgets.leadconnectorhq.com https://assets.app.roofle.com https://app.roofle.com https://veluxsolutions.com ${googleCountryDomains}`,
       "font-src 'self' data: https://assets.app.roofle.com https://fonts.bunny.net",
-      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://ad.doubleclick.net https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://www.facebook.com https://www.clarity.ms https://*.clarity.ms https://cdn.callrail.com https://js.callrail.com https://app.callrail.com https://app.roofle.com https://api.roofle.com https://api.app.roofle.com https://projectmapit.com https://api.leadconnectorhq.com https://widgets.leadconnectorhq.com https://services.leadconnectorhq.com wss://services.leadconnectorhq.com https://backend.leadconnectorhq.com https://services.msgsndr.com https://reputationhub.site",
+      `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://google.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://ad.doubleclick.net https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://www.facebook.com https://www.clarity.ms https://*.clarity.ms https://cdn.callrail.com https://js.callrail.com https://app.callrail.com https://app.roofle.com https://api.roofle.com https://api.app.roofle.com https://projectmapit.com https://api.leadconnectorhq.com https://widgets.leadconnectorhq.com https://services.leadconnectorhq.com wss://services.leadconnectorhq.com https://backend.leadconnectorhq.com https://services.msgsndr.com https://reputationhub.site ${googleCountryDomains}`,
       "frame-src 'self' https://www.googletagmanager.com https://www.facebook.com https://app.roofle.com https://api.leadconnectorhq.com https://widgets.leadconnectorhq.com https://www.youtube.com https://www.google.com https://veluxsolutions.com https://reputationhub.site https://projectmapit.com",
       "object-src 'none'",
       "base-uri 'self'",
