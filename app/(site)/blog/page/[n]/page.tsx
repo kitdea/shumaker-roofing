@@ -24,19 +24,23 @@ export async function generateStaticParams() {
   return Array.from({ length: totalPages - 1 }, (_, i) => ({ n: String(i + 2) }));
 }
 
+/** Resolves the route param to a valid, in-range page plus the posts, or null (=> 404). */
+async function resolvePage(params: Params) {
+  const page = parsePage((await params).n);
+  if (!page) return null;
+  const allPosts = await loadBlogPosts();
+  return page <= getBlogTotalPages(allPosts.length) ? { page, allPosts } : null;
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { n } = await params;
-  const page = parsePage(n);
-  return page ? buildBlogMetadata(page) : {};
+  const resolved = await resolvePage(params);
+  // Out-of-range pages 404; don't give them a title/canonical of their own.
+  return resolved ? buildBlogMetadata(resolved.page) : {};
 }
 
 export default async function BlogPaginatedPage({ params }: { params: Params }) {
-  const { n } = await params;
-  const page = parsePage(n);
-  if (!page) notFound();
+  const resolved = await resolvePage(params);
+  if (!resolved) notFound();
 
-  const allPosts = await loadBlogPosts();
-  if (page > getBlogTotalPages(allPosts.length)) notFound();
-
-  return <BlogListing allPosts={allPosts} page={page} />;
+  return <BlogListing allPosts={resolved.allPosts} page={resolved.page} />;
 }
