@@ -6,9 +6,7 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, User, ArrowRight, Search, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-const POSTS_PER_PAGE = 12;
+import { cn, blogPageHref, getBlogTotalPages, sliceBlogPage } from "@/lib/utils";
 
 /** Inactive pagination control: outline Button + this page's hover treatment. */
 const PAGE_BUTTON_CLASS =
@@ -27,23 +25,112 @@ export type BlogPost = {
 };
 
 interface BlogFilterProps {
+  /** Every post. Used for client-side search/category filtering. */
   posts: BlogPost[];
   categories: string[];
+  /** Page shown when no filter is active (1-based, from the /blog/page/[n] route). */
+  currentPage: number;
 }
 
-export function BlogFilter({ posts, categories }: BlogFilterProps) {
+function PageControl({
+  target,
+  label,
+  active = false,
+  disabled = false,
+  hrefFor,
+  onSelect,
+  prefetch,
+  children,
+}: {
+  target: number;
+  label: string;
+  active?: boolean;
+  disabled?: boolean;
+  hrefFor?: (n: number) => string;
+  onSelect: (n: number) => void;
+  prefetch?: false;
+  children: React.ReactNode;
+}) {
+  return (
+    <Button
+      variant={active ? "default" : "outline"}
+      size="icon"
+      className={cn("font-semibold", !active && PAGE_BUTTON_CLASS)}
+      aria-label={label}
+      aria-current={active ? "page" : undefined}
+      disabled={disabled}
+      onClick={hrefFor ? undefined : () => onSelect(target)}
+      asChild={Boolean(hrefFor) && !disabled}
+    >
+      {hrefFor && !disabled ? (
+        <Link href={hrefFor(target)} prefetch={prefetch}>
+          {children}
+        </Link>
+      ) : (
+        children
+      )}
+    </Button>
+  );
+}
+
+/**
+ * Pagination control. With `hrefFor` it renders real links (crawlable, own URL);
+ * without it, buttons calling `onSelect` (used only for filtered results, which
+ * have no URL of their own).
+ */
+function Pager({
+  page,
+  totalPages,
+  hrefFor,
+  onSelect,
+}: {
+  page: number;
+  totalPages: number;
+  hrefFor?: (n: number) => string;
+  onSelect: (n: number) => void;
+}) {
+  const shared = { hrefFor, onSelect };
+  return (
+    <nav aria-label="Blog pagination" className="flex items-center justify-center gap-2 mt-12">
+      <PageControl {...shared} target={page - 1} label="Previous page" disabled={page === 1}>
+        <ChevronLeft className="h-4 w-4" />
+      </PageControl>
+      {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+        // Numbered links skip prefetch: each prefetch fetches a full page payload.
+        <PageControl
+          {...shared}
+          key={n}
+          target={n}
+          label={`Page ${n}`}
+          active={page === n}
+          prefetch={false}
+        >
+          {n}
+        </PageControl>
+      ))}
+      <PageControl {...shared} target={page + 1} label="Next page" disabled={page === totalPages}>
+        <ChevronRight className="h-4 w-4" />
+      </PageControl>
+    </nav>
+  );
+}
+
+export function BlogFilter({ posts, categories, currentPage }: BlogFilterProps) {
   const [{ search, activeCategory }, setFilters] = useState({
     search: "",
     activeCategory: "All",
   });
-  const [page, setPage] = useState(1);
+  // Page within *filtered* results only. Unfiltered pagination is URL-driven.
+  const [filterPage, setFilterPage] = useState(1);
 
   // Any filter change resets to page 1 — keeping the reset here means a future
   // filter can't forget it.
   const updateFilters = (patch: Partial<{ search: string; activeCategory: string }>) => {
     setFilters((f) => ({ ...f, ...patch }));
-    setPage(1);
+    setFilterPage(1);
   };
+
+  const isFiltering = search.trim() !== "" || activeCategory !== "All";
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -55,11 +142,11 @@ export function BlogFilter({ posts, categories }: BlogFilterProps) {
     });
   }, [posts, search, activeCategory]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
-  const paginated = filtered.slice(
-    (page - 1) * POSTS_PER_PAGE,
-    page * POSTS_PER_PAGE
-  );
+  // Unfiltered: the route's page (real URLs, server-rendered). Filtered: client state.
+  const source = isFiltering ? filtered : posts;
+  const page = isFiltering ? filterPage : currentPage;
+  const totalPages = getBlogTotalPages(source.length);
+  const paginated = sliceBlogPage(source, page);
 
   return (
     <div>
@@ -191,42 +278,12 @@ export function BlogFilter({ posts, categories }: BlogFilterProps) {
       )}
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-12">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page === 1}
-            aria-label="Previous page"
-            className={PAGE_BUTTON_CLASS}
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
-
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-            <Button
-              key={n}
-              variant={page === n ? "default" : "outline"}
-              size="icon"
-              onClick={() => setPage(n)}
-              aria-current={page === n ? "page" : undefined}
-              className={cn("font-semibold", page !== n && PAGE_BUTTON_CLASS)}
-            >
-              {n}
-            </Button>
-          ))}
-
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page === totalPages}
-            aria-label="Next page"
-            className={PAGE_BUTTON_CLASS}
-          >
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-        </div>
+        <Pager
+          page={page}
+          totalPages={totalPages}
+          hrefFor={isFiltering ? undefined : blogPageHref}
+          onSelect={setFilterPage}
+        />
       )}
     </div>
   );

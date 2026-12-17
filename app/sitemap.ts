@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { fetchAllBlogPosts, fetchServiceSlugs, fetchAllLocations, fetchAllAuthors } from '@/lib/sanity';
-import { SITE_URL } from '@/lib/utils';
+import { SITE_URL, blogPageHref, getBlogTotalPages } from '@/lib/utils';
 
 export const revalidate = 3600;
 
@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let serviceEntries: MetadataRoute.Sitemap = [];
   let locationUrls: MetadataRoute.Sitemap = [];
   let authorEntries: MetadataRoute.Sitemap = [];
+  let blogPageEntries: MetadataRoute.Sitemap = [];
 
   try {
     const [blogs, services, locations, authors] = await Promise.all([
@@ -26,6 +27,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(item._updatedAt ?? Date.now()),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+    }));
+
+    // Paginated listing pages (page 1 is /blog, already listed below).
+    blogPageEntries = Array.from({ length: getBlogTotalPages(blogs.length) - 1 }, (_, i) => ({
+      url: `${baseUrl}${blogPageHref(i + 2)}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.4,
     }));
 
     authorEntries = authors
@@ -140,6 +149,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     ...serviceEntries,
+    ...blogPageEntries,
     ...blogEntries,
     ...authorEntries,
     ...locationUrls,
