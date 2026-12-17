@@ -7,6 +7,24 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export const SITE_URL = "https://shumakerroofing.com";
+
+/** Posts per page on the /blog listing (page N lives at /blog/page/N). */
+export const BLOG_POSTS_PER_PAGE = 12;
+
+/** URL of a blog listing page: page 1 is /blog, page N is /blog/page/N. */
+export function blogPageHref(page: number): string {
+  return page <= 1 ? "/blog" : `/blog/page/${page}`;
+}
+
+export function getBlogTotalPages(postCount: number): number {
+  return Math.max(1, Math.ceil(postCount / BLOG_POSTS_PER_PAGE));
+}
+
+/** The posts shown on a 1-based listing page. */
+export function sliceBlogPage<T>(items: T[], page: number): T[] {
+  return items.slice((page - 1) * BLOG_POSTS_PER_PAGE, page * BLOG_POSTS_PER_PAGE);
+}
+
 export const SITE_DOMAIN = "shumakerroofing.com";
 
 // ─── Company founding facts ──────────────────────────────────────────────────

@@ -31,6 +31,17 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Page 1 of the blog listing lives at /blog; /blog/page/1 would duplicate it.
+      {
+        source: '/blog/page/1',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/blog/page',
+        destination: '/blog',
+        permanent: true,
+      },
       {
         source: '/appointment-calendar-book-now',
         destination: '/book-appointment',
