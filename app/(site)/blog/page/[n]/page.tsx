@@ -35,7 +35,7 @@ async function resolvePage(params: Params) {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const resolved = await resolvePage(params);
   // Out-of-range pages 404; don't give them a title/canonical of their own.
-  return resolved ? buildBlogMetadata(resolved.page) : {};
+  return resolved ? buildBlogMetadata(resolved.page, getBlogTotalPages(resolved.allPosts.length)) : {};
 }
 
 export default async function BlogPaginatedPage({ params }: { params: Params }) {
