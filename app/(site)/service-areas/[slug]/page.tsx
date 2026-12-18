@@ -1,17 +1,18 @@
 export const revalidate = 3600;
 
 import { JsonLd } from "@/components/shared/json-ld";
-import { BUSINESS_PHONE, OFFICES, OPENING_HOURS, postalAddress } from "@/lib/business";
+import { BUSINESS_NAME, BUSINESS_PHONE, OFFICES, OPENING_HOURS, organizationRef, postalAddress } from "@/lib/business";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin, Phone, ChevronLeft, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { faqQuestionEntities, fetchLocationBySlug, fetchAllLocations, fetchServiceSlugs, resolveFaqItems, type LocationDetail, type ResolvedFaqItem } from "@/lib/sanity";
+import { faqQuestionEntities, fetchLocationBySlug, fetchAllLocations, fetchServiceSlugs, resolveFaqItems, type LocationDetail, type ResolvedFaqItem, type ServiceSlugItem } from "@/lib/sanity";
 import { FaqAnswer } from "@/components/shared/faq-answer";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
-import { slugify, SITE_URL, stateDisplayName } from "@/lib/utils";
+import { SITE_URL, stateDisplayName } from "@/lib/utils";
+import { resolveServiceSlug } from "@/lib/service-slug";
 import { buildBreadcrumbNode, fetchPageSeo } from "@/lib/seo";
 import { urlFor } from "@/lib/sanity-image";
 import { PortableText } from "@portabletext/react";
@@ -38,7 +39,7 @@ function buildLocationSchema(
   loc: LocationDetail,
   cityDisplay: string,
   slug: string,
-  serviceSlugByTitle: Map<string, string>,
+  services: ServiceSlugItem[],
   faqItems: ResolvedFaqItem[]
 ) {
   const pageUrl = `${SITE_URL}/service-areas/${slug}`;
@@ -52,11 +53,14 @@ function buildLocationSchema(
   const localBusiness: Record<string, unknown> = {
     "@type": "LocalBusiness",
     "@id": lbId,
-    "name": "Shumaker Roofing Company",
+    "name": BUSINESS_NAME,
     "url": pageUrl,
+    // This page describes the business as it operates in one city; tie it back to the
+    // canonical company node so the two aren't read as unrelated businesses.
+    "parentOrganization": organizationRef(),
     "telephone": BUSINESS_PHONE,
     "address": postalAddress(office),
-    "serviceArea": {
+    "areaServed": {
       "@type": "City",
       "name": cityDisplay,
     },
@@ -122,16 +126,20 @@ function buildLocationSchema(
   const graph: unknown[] = [breadcrumb, localBusiness, faqPage];
 
   if (servicesOffered.length > 0) {
+    // `hasOfferCatalog` must point at an OfferCatalog (an ItemList of Offers), not a bare ItemList.
     graph.push({
-      "@type": "ItemList",
+      "@type": "OfferCatalog",
       "@id": servicesId,
       "name": `Roofing Services in ${cityDisplay}`,
-      "itemListElement": servicesOffered.map((svc, idx) => ({
-        "@type": "ListItem",
-        "position": idx + 1,
-        "name": svc,
-        "url": `${SITE_URL}/services/${serviceSlugByTitle.get(svc) ?? slugify(svc)}`,
-      })),
+      "itemListElement": servicesOffered.map((svc) => {
+        const serviceUrl = `${SITE_URL}/services/${resolveServiceSlug(svc, services)}`;
+        return {
+          "@type": "Offer",
+          "name": svc.trim(),
+          // Same @id the service page gives its Service node.
+          "itemOffered": { "@type": "Service", "@id": `${serviceUrl}#service`, "url": serviceUrl },
+        };
+      }),
     });
   }
 
@@ -167,18 +175,12 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
   if (!loc) notFound();
 
-  const serviceSlugByTitle = new Map(
-    servicesList
-      .filter((s) => s.title && s.slug?.current)
-      .map((s) => [s.title as string, s.slug!.current as string])
-  );
-
   const cityDisplay = loc.fullLocationName || loc.cityName || "";
   const hasIntroContent = Array.isArray(loc.introContent) && loc.introContent.length > 0;
   const servicesOffered = loc.servicesOffered ?? [];
   const faqItems = resolveFaqItems(loc.faqItems);
 
-  const locationSchema = buildLocationSchema(loc, cityDisplay, slug, serviceSlugByTitle, faqItems);
+  const locationSchema = buildLocationSchema(loc, cityDisplay, slug, servicesList, faqItems);
 
   return (
     <>
@@ -245,7 +247,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                     <li key={svc} className="flex items-center gap-3 text-foreground/80">
                       <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
                       <Link
-                        href={`/services/${serviceSlugByTitle.get(svc) ?? slugify(svc)}`}
+                        href={`/services/${resolveServiceSlug(svc, servicesList)}`}
                         className="font-medium hover:text-primary transition-colors"
                       >
                         {svc}

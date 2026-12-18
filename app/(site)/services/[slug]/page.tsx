@@ -75,6 +75,8 @@ export default async function ServiceDetailsPage({ params }: { params: Promise<{
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    // Stable id so location pages' offer catalogs can point at this node.
+    "@id": `${SITE_URL}/services/${slug}#service`,
     "name": service.title as string,
     "description": `Expert ${((service.title as string) ?? "roofing").toLowerCase()} services provided by Shumaker Roofing Company. Professional, licensed roofing contractors serving Maryland, Virginia, and Pennsylvania.`,
     ...(imageUrl ? { "image": imageUrl } : {}),
