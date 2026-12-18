@@ -19,6 +19,8 @@ export type BlogPost = {
   description: string;
   imageUrl: string;
   formattedDate: string;
+  /** ISO publish date for JSON-LD; undefined when the post has no valid date. */
+  datePublished?: string;
   authorName: string;
   authorSlug: string | null;
   categories: string[];

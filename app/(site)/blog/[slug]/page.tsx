@@ -1,5 +1,6 @@
 export const revalidate = 3600;
 
+import { resolveArticleDates, sanityImageDimensions } from "@/lib/article-schema";
 import { JsonLd } from "@/components/shared/json-ld";
 import { organizationRef } from "@/lib/business";
 import { notFound } from "next/navigation";
@@ -76,6 +77,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const dateObj = new Date(post.publishedDate ?? post._createdAt);
   const formattedDate = formatLongDate(dateObj);
+  const articleDates = resolveArticleDates(post.publishedDate ?? post._createdAt, post._updatedAt);
+  const imageSize = sanityImageDimensions(imageUrl);
 
   const categories: string[] = post.categories ?? [];
   const author = resolveAuthor(post);
@@ -97,19 +100,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ],
       },
       {
-        "@type": "Article",
+        "@type": "BlogPosting",
         "@id": `${SITE_URL}/blog/${slug}#article`,
         "headline": post.title as string,
         "description": (post.excerpt ?? "").trim(),
-        "image": {
-          "@type": "ImageObject",
-          "url": imageUrl,
-          "width": 1200,
-          "height": 630,
-        },
+        // Real pixel size read from the Sanity asset URL; omitted (not guessed) if unknown.
+        "image": { "@type": "ImageObject", "url": imageUrl, ...(imageSize ?? {}) },
         "url": `${SITE_URL}/blog/${slug}`,
-        "datePublished": dateObj.toISOString(),
-        "dateModified": new Date(post._updatedAt ?? dateObj).toISOString(),
+        ...(articleDates ?? {}),
         "author": {
           "@type": "Person",
           ...(authorUrl ? { "@id": `${authorUrl}#person` } : {}),
