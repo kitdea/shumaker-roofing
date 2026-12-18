@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -118,18 +120,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           ...(author.shortBio ? { "description": author.shortBio } : {}),
           ...(author.expertise.length > 0 ? { "knowsAbout": author.expertise } : {}),
           ...(author.sameAs.length > 0 ? { "sameAs": author.sameAs } : {}),
-          "worksFor": {
-            "@type": "Organization",
-            "name": "Shumaker Roofing Company",
-            "url": SITE_URL,
-          },
+          "worksFor": organizationRef(),
         },
-        "publisher": {
-          "@type": "Organization",
-          "@id": `${SITE_URL}/#organization`,
-          "name": "Shumaker Roofing Company",
-          "url": SITE_URL,
-        },
+        "publisher": organizationRef(),
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": `${SITE_URL}/blog/${slug}`,
@@ -151,10 +144,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
+      <JsonLd schema={articleSchema} />
     <div className="flex flex-col w-full pb-24">
       {/* Hero */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex flex-col justify-end pb-16 bg-secondary">

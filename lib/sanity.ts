@@ -274,7 +274,9 @@ export const fetchJobPostings = cache(async function fetchJobPostings() {
     location: p.location ?? '',
     description: p.description ?? '',
     requirements: p.requirements ?? [],
-    datePosted: p.datePosted ?? new Date().toISOString().split('T')[0],
+    // Deliberately no fallback: a made-up date (e.g. today) would make the JobPosting
+    // look freshly posted on every revalidate. Postings without a date are skipped in JSON-LD.
+    datePosted: p.datePosted,
   }))
 })
 

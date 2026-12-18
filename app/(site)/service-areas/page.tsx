@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -58,11 +60,7 @@ const serviceAreasPageSchema = {
         "Shumaker Roofing Company proudly serves homeowners and businesses across the region. Find your city and learn how we can help with all your roofing needs.",
       "isPartOf": { "@id": SITE_URL + "/#website" },
       "breadcrumb": { "@id": SITE_URL + "/service-areas#breadcrumb" },
-      "publisher": {
-        "@type": "Organization",
-        "@id": SITE_URL + "/#organization",
-        "name": "Shumaker Roofing Company",
-      },
+      "publisher": organizationRef(),
     },
   ],
 };
@@ -82,10 +80,7 @@ export default async function ServiceAreasPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceAreasPageSchema) }}
-      />
+      <JsonLd schema={serviceAreasPageSchema} />
     <div className="flex flex-col w-full">
       {/* Hero */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center bg-secondary">

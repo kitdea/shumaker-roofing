@@ -1,5 +1,6 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/shared/container";
@@ -13,17 +14,17 @@ import { fetchServicesForListing, fetchHeroBanner, fetchProjectSlides } from "@/
 import { CertificationsSection } from "@/components/shared/certifications-section";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { BlogPreviewSection } from "@/components/home/blog-preview-section";
-import { getServiceIcon, SITE_URL, FALLBACK_BLOG_IMAGE, FOUNDING_DATE } from "@/lib/utils";
+import { getServiceIcon, FALLBACK_BLOG_IMAGE } from "@/lib/utils";
+import { BUSINESS_DESCRIPTION, buildOrganizationNode, buildWebSiteNode } from "@/lib/business";
 import { urlFor } from "@/lib/sanity-image";
 
 const FALLBACK_HERO_IMAGE_URL = FALLBACK_BLOG_IMAGE;
 const ABOUT_IMAGE_URL =
   "https://cdn.sanity.io/images/rg9pahe7/production/b9f43146aaeedf62d5e94e2b29f409f70492cf49-2052x1540.jpg";
 
-// Shared by the page metadata and the LocalBusiness schema below so the
-// description Google renders and the one it ingests can't drift apart.
-const HOME_DESCRIPTION =
-  "Expert roofing contractor in Frederick, MD. Shumaker Roofing handles residential and commercial installation, replacement, and repair. Get a free estimate.";
+// Shared (via lib/business) by the page metadata and the LocalBusiness schema so
+// the description Google renders and the one it ingests can't drift apart.
+const HOME_DESCRIPTION = BUSINESS_DESCRIPTION;
 
 export async function generateMetadata() {
   const hero = await fetchHeroBanner().catch(() => null);
@@ -37,60 +38,9 @@ export async function generateMetadata() {
   });
 }
 
-const organizationSchema = {
+const homeSchema = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "RoofingContractor"],
-  "@id": `${SITE_URL}/#organization`,
-  "name": "Shumaker Roofing Company",
-  "url": SITE_URL,
-  "logo": `${SITE_URL}/logo.svg`,
-  "image": FALLBACK_BLOG_IMAGE,
-  "description": HOME_DESCRIPTION,
-  "foundingDate": FOUNDING_DATE,
-  "telephone": "+1-301-662-0533",
-  "email": "info@shumakerroofing.com",
-  "address": [
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "26 Water St.",
-      "addressLocality": "Frederick",
-      "addressRegion": "MD",
-      "postalCode": "21701",
-      "addressCountry": "US",
-    },
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "6 W Washington St Suite 208",
-      "addressLocality": "Hagerstown",
-      "addressRegion": "MD",
-      "postalCode": "21740",
-      "addressCountry": "US",
-    },
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "12001 Sunrise Valley Dr",
-      "addressLocality": "Reston",
-      "addressRegion": "VA",
-      "postalCode": "20191",
-      "addressCountry": "US",
-    },
-  ],
-  "areaServed": [
-    { "@type": "State", "name": "Maryland" },
-    { "@type": "State", "name": "Virginia" },
-    { "@type": "State", "name": "Pennsylvania" },
-  ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "opens": "08:00",
-    "closes": "17:00",
-  },
-  "sameAs": [
-    "https://www.facebook.com/shumakerroofingcompany/",
-    "https://www.instagram.com/shumakerroofingco/",
-  ],
-  "priceRange": "$$",
+  "@graph": [buildOrganizationNode(), buildWebSiteNode()],
 };
 
 export default async function Home() {
@@ -106,10 +56,7 @@ export default async function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
+      <JsonLd schema={homeSchema} />
     <div className="flex flex-col w-full">
       {/* Hero Section */}
       <section className="relative w-full h-[80vh] min-h-[600px] flex items-center bg-secondary">

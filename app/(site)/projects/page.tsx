@@ -1,5 +1,8 @@
 export const revalidate = 3600;
 
+import { withBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,29 +47,13 @@ const projectsSchema = {
   description:
     "A map of completed roofing projects by Shumaker Roofing Company across the Mid-Atlantic region.",
   url: `${SITE_URL}/projects`,
-  provider: {
-    "@type": "LocalBusiness",
-    name: "Shumaker Roofing Company",
-    url: SITE_URL,
-    telephone: "+1-301-662-0533",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "26 Water St.",
-      addressLocality: "Frederick",
-      addressRegion: "MD",
-      postalCode: "21701",
-      addressCountry: "US",
-    },
-  },
+  provider: organizationRef(),
 };
 
 export default async function ProjectsPage() {
   return (
     <div className="flex flex-col w-full">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }}
-      />
+      <JsonLd schema={withBreadcrumb(projectsSchema, [{ name: "Projects", path: "/projects" }])} />
 
       {/* Page Header */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center bg-secondary">

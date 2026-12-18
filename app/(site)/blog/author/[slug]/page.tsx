@@ -1,5 +1,8 @@
 export const revalidate = 3600;
 
+import { withBreadcrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -77,20 +80,17 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
       ...(author.shortBio ? { "description": author.shortBio } : {}),
       ...((author.expertise ?? []).length > 0 ? { "knowsAbout": author.expertise } : {}),
       ...(sameAs.length > 0 ? { "sameAs": sameAs } : {}),
-      "worksFor": {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        "name": "Shumaker Roofing Company",
-        "url": SITE_URL,
-      },
+      "worksFor": organizationRef(),
     },
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      <JsonLd
+        schema={withBreadcrumb(personSchema, [
+          { name: "Blog", path: "/blog" },
+          { name: author.name ?? "Author", path: `/blog/author/${slug}` },
+        ])}
       />
       <div className="flex flex-col w-full pb-24">
         {/* Header */}

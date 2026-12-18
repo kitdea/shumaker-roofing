@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +12,7 @@ import { fetchServiceBySlug, fetchServiceSlugs, mapSplitSections, resolveFaqItem
 import { urlFor } from "@/lib/sanity-image";
 import { PortableText } from "@portabletext/react";
 import type { PortableTextComponents } from "@portabletext/react";
-import { fetchPageSeo } from "@/lib/seo";
+import { fetchPageSeo, withBreadcrumb } from "@/lib/seo";
 import { TwoColumnSection } from "@/components/shared/two-column-section";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { SITE_URL, FALLBACK_BLOG_IMAGE } from "@/lib/utils";
@@ -73,36 +75,19 @@ export default async function ServiceDetailsPage({ params }: { params: Promise<{
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    // Stable id so location pages' offer catalogs can point at this node.
+    "@id": `${SITE_URL}/services/${slug}#service`,
     "name": service.title as string,
     "description": `Expert ${((service.title as string) ?? "roofing").toLowerCase()} services provided by Shumaker Roofing Company. Professional, licensed roofing contractors serving Maryland, Virginia, and Pennsylvania.`,
-    "image": imageUrl,
+    ...(imageUrl ? { "image": imageUrl } : {}),
     "url": `${SITE_URL}/services/${slug}`,
     "serviceType": service.title as string,
-    "provider": {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#organization`,
-      "name": "Shumaker Roofing Company",
-      "url": SITE_URL,
-      "telephone": "+1-301-662-0533",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "26 Water St.",
-        "addressLocality": "Frederick",
-        "addressRegion": "MD",
-        "postalCode": "21701",
-        "addressCountry": "US",
-      },
-    },
+    "provider": organizationRef(),
     "areaServed": [
       { "@type": "State", "name": "Maryland" },
       { "@type": "State", "name": "Virginia" },
       { "@type": "State", "name": "Pennsylvania" },
     ],
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-    },
   };
 
   const faqPageSchema = faqItems.length
@@ -115,15 +100,14 @@ export default async function ServiceDetailsPage({ params }: { params: Promise<{
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      <JsonLd
+        schema={withBreadcrumb(serviceSchema, [
+          { name: "Services", path: "/services" },
+          { name: service.title as string, path: `/services/${slug}` },
+        ])}
       />
       {faqPageSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
-        />
+        <JsonLd schema={faqPageSchema} />
       )}
     <div className="flex flex-col w-full pb-24">
       {/* Article Header */}
