@@ -1,6 +1,7 @@
 export const revalidate = 3600;
 
-import { withBreadcrumb } from "@/lib/seo";
+import { buildBreadcrumbNode } from "@/lib/seo";
+import { buildJobPostingNode, missingJobFields } from "@/lib/job-posting";
 import { JsonLd } from "@/components/shared/json-ld";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -53,40 +54,25 @@ export const metadata: Metadata = {
 export default async function CareersPage() {
   const jobs = await fetchJobPostings();
 
+  // One JobPosting per job, straight into the graph (no ItemList wrapper). Jobs
+  // missing a required field are skipped, and logged so editors can fix the entry.
+  const jobPostings = jobs.flatMap((job) => {
+    const node = buildJobPostingNode(job);
+    if (!node) {
+      console.warn(`[careers] JobPosting JSON-LD skipped for "${job.title}": missing ${missingJobFields(job).join(", ")}`);
+      return [];
+    }
+    return [node];
+  });
+
   const careerSchema = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Open Positions at Shumaker Roofing Co. Inc.",
-    itemListElement: jobs.map((job, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "JobPosting",
-        title: job.title,
-        employmentType: job.type === "Full-Time" ? "FULL_TIME" : "PART_TIME",
-        hiringOrganization: {
-          "@type": "Organization",
-          name: "Shumaker Roofing Co. Inc.",
-          sameAs: SITE_URL,
-        },
-        jobLocation: {
-          "@type": "Place",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: job.location.split("/")[0].trim().split(",")[0].trim(),
-            addressRegion: job.location.includes("MD") ? "MD" : "VA",
-            addressCountry: "US",
-          },
-        },
-        description: job.description,
-        datePosted: job.datePosted,
-      },
-    })),
+    "@graph": [buildBreadcrumbNode([{ name: "Careers", path: "/careers" }]), ...jobPostings],
   };
 
   return (
     <div className="flex flex-col w-full">
-      <JsonLd schema={withBreadcrumb(careerSchema, [{ name: "Careers", path: "/careers" }])} />
+      <JsonLd schema={careerSchema} />
 
       {/* Page Header */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center bg-secondary">
