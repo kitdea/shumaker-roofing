@@ -12,7 +12,7 @@ import { fetchServiceBySlug, fetchServiceSlugs, mapSplitSections, resolveFaqItem
 import { urlFor } from "@/lib/sanity-image";
 import { PortableText } from "@portabletext/react";
 import type { PortableTextComponents } from "@portabletext/react";
-import { fetchPageSeo } from "@/lib/seo";
+import { fetchPageSeo, withBreadcrumb } from "@/lib/seo";
 import { TwoColumnSection } from "@/components/shared/two-column-section";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { SITE_URL, FALLBACK_BLOG_IMAGE } from "@/lib/utils";
@@ -98,7 +98,12 @@ export default async function ServiceDetailsPage({ params }: { params: Promise<{
 
   return (
     <>
-      <JsonLd schema={serviceSchema} />
+      <JsonLd
+        schema={withBreadcrumb(serviceSchema, [
+          { name: "Services", path: "/services" },
+          { name: service.title as string, path: `/services/${slug}` },
+        ])}
+      />
       {faqPageSchema && (
         <JsonLd schema={faqPageSchema} />
       )}

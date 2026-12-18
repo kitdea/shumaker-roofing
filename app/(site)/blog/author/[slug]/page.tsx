@@ -1,5 +1,6 @@
 export const revalidate = 3600;
 
+import { withBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/shared/json-ld";
 import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
@@ -85,7 +86,12 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
-      <JsonLd schema={personSchema} />
+      <JsonLd
+        schema={withBreadcrumb(personSchema, [
+          { name: "Blog", path: "/blog" },
+          { name: author.name ?? "Author", path: `/blog/author/${slug}` },
+        ])}
+      />
       <div className="flex flex-col w-full pb-24">
         {/* Header */}
         <section className="bg-secondary/40 border-b border-border">

@@ -1,5 +1,6 @@
 export const revalidate = 3600;
 
+import { withBreadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/shared/json-ld";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -150,7 +151,7 @@ const FAQ_SCHEMA = {
 export default async function FaqsPage() {
   return (
     <div className="flex flex-col w-full">
-      <JsonLd schema={FAQ_SCHEMA} />
+      <JsonLd schema={withBreadcrumb(FAQ_SCHEMA, [{ name: "FAQs", path: "/faqs" }])} />
 
       {/* Page Header */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center bg-secondary">

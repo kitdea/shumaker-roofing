@@ -91,6 +91,51 @@ export function buildNextMetadata(
 
 // ─── Structured data (JSON-LD) builder ───────────────────────────────────────
 
+export type BreadcrumbCrumb = {
+  name: string;
+  /** Path with leading slash, no trailing slash (e.g. "/services/roof-repair") */
+  path: string;
+};
+
+/**
+ * A BreadcrumbList node: Home → each crumb in `trail`. The last crumb is the
+ * current page and its path also names the node's `@id` (`<url>#breadcrumb`).
+ */
+export function buildBreadcrumbNode(trail: BreadcrumbCrumb[]) {
+  const url = `${SITE_URL}${trail[trail.length - 1].path}`;
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      ...trail.map((crumb, i) => ({
+        "@type": "ListItem",
+        position: i + 2,
+        name: crumb.name,
+        item: `${SITE_URL}${crumb.path}`,
+      })),
+    ],
+  };
+}
+
+// Types that inherit `breadcrumb` from schema.org/WebPage.
+const WEBPAGE_TYPES = new Set(["WebPage", "FAQPage", "CollectionPage", "ProfilePage", "AboutPage", "ContactPage"]);
+
+/**
+ * Wraps a single-node schema object into a `@graph` alongside a BreadcrumbList.
+ * When the node is a WebPage subtype its `breadcrumb` property is pointed at
+ * the list. Any `@context` on the node is lifted to the graph.
+ */
+export function withBreadcrumb(node: Record<string, unknown>, trail: BreadcrumbCrumb[]) {
+  const breadcrumb = buildBreadcrumbNode(trail);
+  const page = { ...node };
+  delete page["@context"];
+  if (typeof page["@type"] === "string" && WEBPAGE_TYPES.has(page["@type"])) {
+    page["breadcrumb"] = { "@id": breadcrumb["@id"] };
+  }
+  return { "@context": "https://schema.org", "@graph": [breadcrumb, page] };
+}
+
 /**
  * Builds the standard BreadcrumbList + WebPage `@graph` used by the site's
  * static pages: Home → this page, with the WebPage node wired to the
@@ -118,14 +163,7 @@ export function buildPageSchema({
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: breadcrumbLabel, item: url },
-        ],
-      },
+      buildBreadcrumbNode([{ name: breadcrumbLabel, path }]),
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,

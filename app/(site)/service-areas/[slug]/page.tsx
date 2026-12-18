@@ -12,7 +12,7 @@ import { faqQuestionEntities, fetchLocationBySlug, fetchAllLocations, fetchServi
 import { FaqAnswer } from "@/components/shared/faq-answer";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { slugify, SITE_URL, stateDisplayName } from "@/lib/utils";
-import { fetchPageSeo } from "@/lib/seo";
+import { buildBreadcrumbNode, fetchPageSeo } from "@/lib/seo";
 import { urlFor } from "@/lib/sanity-image";
 import { PortableText } from "@portabletext/react";
 import type { PortableTextComponents } from "@portabletext/react";
@@ -114,7 +114,12 @@ function buildLocationSchema(
     "mainEntity": faqMainEntity,
   };
 
-  const graph: unknown[] = [localBusiness, faqPage];
+  const breadcrumb = buildBreadcrumbNode([
+    { name: "Service Areas", path: "/service-areas" },
+    { name: cityDisplay, path: `/service-areas/${slug}` },
+  ]);
+
+  const graph: unknown[] = [breadcrumb, localBusiness, faqPage];
 
   if (servicesOffered.length > 0) {
     graph.push({
