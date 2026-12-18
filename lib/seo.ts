@@ -1,3 +1,4 @@
+import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/utils";
 import { urlFor as sanityUrlFor } from "@/lib/sanity-image";
@@ -93,7 +94,8 @@ export function buildNextMetadata(
 /**
  * Builds the standard BreadcrumbList + WebPage `@graph` used by the site's
  * static pages: Home → this page, with the WebPage node wired to the
- * `#website` and `#organization` nodes declared on the homepage.
+ * `#website` and `#organization` nodes declared on the homepage (see
+ * `buildWebSiteNode()` / `buildOrganizationNode()` in lib/business).
  *
  * Render the result with <JsonLd> from components/shared/json-ld.
  */
@@ -133,11 +135,7 @@ export function buildPageSchema({
         isPartOf: { "@id": `${SITE_URL}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         about: { "@id": `${SITE_URL}/#organization` },
-        publisher: {
-          "@type": "Organization",
-          "@id": `${SITE_URL}/#organization`,
-          name: "Shumaker Roofing Company",
-        },
+        publisher: organizationRef(),
       },
     ],
   };

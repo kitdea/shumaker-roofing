@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,34 +77,15 @@ export default async function ServiceDetailsPage({ params }: { params: Promise<{
     "@type": "Service",
     "name": service.title as string,
     "description": `Expert ${((service.title as string) ?? "roofing").toLowerCase()} services provided by Shumaker Roofing Company. Professional, licensed roofing contractors serving Maryland, Virginia, and Pennsylvania.`,
-    "image": imageUrl,
+    ...(imageUrl ? { "image": imageUrl } : {}),
     "url": `${SITE_URL}/services/${slug}`,
     "serviceType": service.title as string,
-    "provider": {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#organization`,
-      "name": "Shumaker Roofing Company",
-      "url": SITE_URL,
-      "telephone": "+1-301-662-0533",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "26 Water St.",
-        "addressLocality": "Frederick",
-        "addressRegion": "MD",
-        "postalCode": "21701",
-        "addressCountry": "US",
-      },
-    },
+    "provider": organizationRef(),
     "areaServed": [
       { "@type": "State", "name": "Maryland" },
       { "@type": "State", "name": "Virginia" },
       { "@type": "State", "name": "Pennsylvania" },
     ],
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-    },
   };
 
   const faqPageSchema = faqItems.length
@@ -115,15 +98,9 @@ export default async function ServiceDetailsPage({ params }: { params: Promise<{
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
+      <JsonLd schema={serviceSchema} />
       {faqPageSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
-        />
+        <JsonLd schema={faqPageSchema} />
       )}
     <div className="flex flex-col w-full pb-24">
       {/* Article Header */}

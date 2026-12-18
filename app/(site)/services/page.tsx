@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -59,11 +61,7 @@ const servicesPageSchema = {
         "Explore our comprehensive roofing services including residential roofing, commercial roofing, roof repairs, storm damage restoration, and roof inspections.",
       "isPartOf": { "@id": SITE_URL + "/#website" },
       "breadcrumb": { "@id": SITE_URL + "/services#breadcrumb" },
-      "publisher": {
-        "@type": "Organization",
-        "@id": SITE_URL + "/#organization",
-        "name": "Shumaker Roofing Company",
-      },
+      "publisher": organizationRef(),
     },
   ],
 };
@@ -134,10 +132,7 @@ function ServicesGridSkeleton() {
 export default function ServicesPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesPageSchema) }}
-      />
+      <JsonLd schema={servicesPageSchema} />
       <div className="flex flex-col w-full">
         <section className="relative w-full h-[40vh] min-h-[300px] flex items-center bg-secondary">
           <div className="absolute inset-0 z-0">

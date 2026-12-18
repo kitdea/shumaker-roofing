@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/shared/container";
@@ -57,11 +59,7 @@ const aboutPageSchema = {
       "isPartOf": { "@id": SITE_URL + "/#website" },
       "breadcrumb": { "@id": SITE_URL + "/about#breadcrumb" },
       "about": { "@id": SITE_URL + "/#organization" },
-      "publisher": {
-        "@type": "Organization",
-        "@id": SITE_URL + "/#organization",
-        "name": "Shumaker Roofing Company",
-      },
+      "publisher": organizationRef(),
     },
   ],
 };
@@ -111,10 +109,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
-      />
+      <JsonLd schema={aboutPageSchema} />
     <div className="flex flex-col w-full">
       {/* Page Header */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center bg-secondary">

@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { BUSINESS_PHONE, OFFICES, OPENING_HOURS, postalAddress } from "@/lib/business";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin, Phone, ChevronLeft, CheckCircle2 } from "lucide-react";
@@ -19,30 +21,6 @@ import { portableTextMarks } from "@/components/shared/portable-text-link";
 const portableTextComponents: PortableTextComponents = {
   marks: portableTextMarks,
 };
-
-const OFFICES = {
-  MD: {
-    streetAddress: "26 Water St",
-    addressLocality: "Frederick",
-    addressRegion: "MD",
-    postalCode: "21701",
-    telephone: "+1-301-662-0533",
-  },
-  MD_WEST: {
-    streetAddress: "6 W Washington St Suite 208",
-    addressLocality: "Hagerstown",
-    addressRegion: "MD",
-    postalCode: "21740",
-    telephone: "+1-301-662-0533",
-  },
-  VA: {
-    streetAddress: "12001 Sunrise Valley Dr",
-    addressLocality: "Reston",
-    addressRegion: "VA",
-    postalCode: "20191",
-    telephone: "+1-301-662-0533",
-  },
-} as const;
 
 const WESTERN_MD_CITIES = new Set([
   "hagerstown", "boonsboro", "smithsburg", "williamsport",
@@ -76,27 +54,13 @@ function buildLocationSchema(
     "@id": lbId,
     "name": "Shumaker Roofing Company",
     "url": pageUrl,
-    "telephone": office.telephone,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": office.streetAddress,
-      "addressLocality": office.addressLocality,
-      "addressRegion": office.addressRegion,
-      "postalCode": office.postalCode,
-      "addressCountry": "US",
-    },
+    "telephone": BUSINESS_PHONE,
+    "address": postalAddress(office),
     "serviceArea": {
       "@type": "City",
       "name": cityDisplay,
     },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "07:00",
-        "closes": "18:00",
-      },
-    ],
+    "openingHoursSpecification": OPENING_HOURS,
     "priceRange": "$$",
     "description":
       loc.seo?.seoDescription ||
@@ -213,10 +177,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(locationSchema) }}
-      />
+      <JsonLd schema={locationSchema} />
     <div className="flex flex-col w-full pb-24">
       {/* Hero */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex flex-col justify-end pb-16 bg-secondary">

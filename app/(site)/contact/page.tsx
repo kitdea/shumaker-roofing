@@ -1,5 +1,7 @@
 export const revalidate = 3600;
 
+import { JsonLd } from "@/components/shared/json-ld";
+import { buildOrganizationNode } from "@/lib/business";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/shared/container";
@@ -55,46 +57,7 @@ const contactPageSchema = {
       "description":
         "Get in touch with Shumaker Roofing Company for reliable roofing services. Contact us today for free estimates, expert advice, and top-quality roofing solutions.",
       "breadcrumb": { "@id": SITE_URL + "/contact#breadcrumb" },
-      "mainEntity": {
-        "@type": "LocalBusiness",
-        "@id": SITE_URL + "/#organization",
-        "name": "Shumaker Roofing Company",
-        "url": SITE_URL,
-        "telephone": "+1-301-662-0533",
-        "email": "info@shumakerroofing.com",
-        "address": [
-          {
-            "@type": "PostalAddress",
-            "streetAddress": "26 Water St.",
-            "addressLocality": "Frederick",
-            "addressRegion": "MD",
-            "postalCode": "21701",
-            "addressCountry": "US",
-          },
-          {
-            "@type": "PostalAddress",
-            "streetAddress": "6 W Washington St Suite 208",
-            "addressLocality": "Hagerstown",
-            "addressRegion": "MD",
-            "postalCode": "21740",
-            "addressCountry": "US",
-          },
-          {
-            "@type": "PostalAddress",
-            "streetAddress": "12001 Sunrise Valley Dr",
-            "addressLocality": "Reston",
-            "addressRegion": "VA",
-            "postalCode": "20191",
-            "addressCountry": "US",
-          },
-        ],
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "08:00",
-          "closes": "17:00",
-        },
-      },
+      "mainEntity": buildOrganizationNode(),
     },
   ],
 };
@@ -102,10 +65,7 @@ const contactPageSchema = {
 export default async function ContactPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
-      />
+      <JsonLd schema={contactPageSchema} />
       <div className="flex flex-col w-full">
       {/* Page Header */}
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center bg-secondary">

@@ -1,3 +1,4 @@
+import { organizationRef } from "@/lib/business";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/shared/container";
@@ -93,12 +94,7 @@ function buildBlogSchema(posts: BlogPost[], page: number) {
         "name": "Shumaker Roofing Blog",
         "description":
           "Expert roofing tips, maintenance guides, company news, and industry insights from Shumaker Roofing.",
-        "publisher": {
-          "@type": "Organization",
-          "@id": SITE_URL + "/#organization",
-          "name": "Shumaker Roofing Company",
-          "url": SITE_URL,
-        },
+        "publisher": organizationRef(),
         "blogPost": posts.map((p) => ({
           "@type": "BlogPosting",
           "headline": p.title,
