@@ -58,7 +58,7 @@ const aboutPageSchema = {
         "Learn about Shumaker Roofing Company's mission, vision, and highly skilled licensed team! Experience top-notch roofing services from trusted professionals.",
       "isPartOf": { "@id": SITE_URL + "/#website" },
       "breadcrumb": { "@id": SITE_URL + "/about#breadcrumb" },
-      "about": { "@id": SITE_URL + "/#organization" },
+      "about": organizationRef(),
       "publisher": organizationRef(),
     },
   ],

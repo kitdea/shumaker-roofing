@@ -172,7 +172,7 @@ export function buildPageSchema({
         description,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
-        about: { "@id": `${SITE_URL}/#organization` },
+        about: organizationRef(),
         publisher: organizationRef(),
       },
     ],

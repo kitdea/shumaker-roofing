@@ -126,11 +126,7 @@ export function buildJobPostingNode(job: JobInput) {
     description: buildJobDescriptionHtml(job.description, job.requirements),
     datePosted: job.datePosted,
     ...(employmentType ? { employmentType } : {}),
-    hiringOrganization: {
-      "@type": "Organization",
-      ...organizationRef(),
-      logo: `${SITE_URL}/logo.svg`,
-    },
+    hiringOrganization: { ...organizationRef(), logo: `${SITE_URL}/logo.svg` },
     jobLocation: places.length === 1 ? places[0] : places,
     // Applications go through a mailto: link, not an on-site apply flow.
     directApply: false,

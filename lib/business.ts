@@ -51,9 +51,14 @@ export function postalAddress(office: Office) {
   return { "@type": "PostalAddress", ...office, addressCountry: "US" };
 }
 
-/** A reference to the canonical business node — use anywhere a page points at the business. */
+/**
+ * A reference to the canonical business node — use anywhere a page points at the business.
+ * Typed `Organization` (the supertype of the node's LocalBusiness/RoofingContractor) so
+ * parsers that need an explicit type on nested publisher/provider/hiringOrganization values
+ * get one without it conflicting with the full node's more specific types.
+ */
 export function organizationRef() {
-  return { "@id": ORGANIZATION_ID, name: BUSINESS_NAME, url: SITE_URL };
+  return { "@type": "Organization", "@id": ORGANIZATION_ID, name: BUSINESS_NAME, url: SITE_URL };
 }
 
 /** The canonical, fully described business node. Emit it on the homepage and contact page only. */
@@ -91,7 +96,7 @@ export function buildWebSiteNode() {
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: BUSINESS_NAME,
-    publisher: { "@id": ORGANIZATION_ID },
+    publisher: organizationRef(),
     inLanguage: "en-US",
   };
 }
