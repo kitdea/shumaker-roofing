@@ -9,8 +9,11 @@ import { urlFor } from "@/lib/sanity-image";
 import { SITE_URL, FALLBACK_BLOG_IMAGE, blogPageHref, formatLongDate, sliceBlogPage } from "@/lib/utils";
 import { BlogFilter, type BlogPost } from "./blog-filter";
 
-/** Metadata for a listing page: page 1 is /blog, page N gets "Page N" copy and its own canonical. */
-export function buildBlogMetadata(page: number): Metadata {
+/**
+ * Metadata for a listing page: page 1 is /blog, page N gets "Page N" copy and its own canonical.
+ * Also emits rel=prev/next (ignored by Google, still used by Bing and for accessibility).
+ */
+export function buildBlogMetadata(page: number, totalPages: number): Metadata {
   const path = blogPageHref(page);
   const title =
     page === 1
@@ -29,7 +32,14 @@ export function buildBlogMetadata(page: number): Metadata {
     "website",
     path,
   );
-  return { ...metadata, openGraph: { ...metadata.openGraph, url: path } };
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, url: path },
+    pagination: {
+      previous: page > 1 ? SITE_URL + blogPageHref(page - 1) : null,
+      next: page < totalPages ? SITE_URL + blogPageHref(page + 1) : null,
+    },
+  };
 }
 
 /** Fetches every post in listing shape. Never throws — returns [] on failure. */
