@@ -427,6 +427,7 @@ export const fetchAuthorBySlug = cache(async function fetchAuthorBySlug(slug: st
 
 export type BlogListItem = {
   _id: string
+  _createdAt?: string
   _updatedAt?: string
   title?: string
   slug?: { current: string }
@@ -441,6 +442,7 @@ export type BlogListItem = {
 export const fetchAllBlogPosts = cache(async function fetchAllBlogPosts(): Promise<BlogListItem[]> {
   return sanityClient.fetch(`*[_type == "blog"] | order(publishedDate desc){
     _id,
+    _createdAt,
     _updatedAt,
     title,
     slug,

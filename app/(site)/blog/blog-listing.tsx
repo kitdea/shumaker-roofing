@@ -1,4 +1,5 @@
 import { organizationRef } from "@/lib/business";
+import { toIsoDate } from "@/lib/article-schema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/shared/container";
@@ -64,6 +65,8 @@ export async function loadBlogPosts(): Promise<BlogPost[]> {
       description: post.excerpt || "Click to read more about this topic in our detailed insights article.",
       imageUrl,
       formattedDate,
+      // Same source as the post page (publishedDate, else creation time) so the two agree.
+      datePublished: toIsoDate(post.publishedDate ?? post._createdAt),
       authorName: author.name,
       authorSlug: author.slug,
       categories: post.categories ?? [],
@@ -97,9 +100,12 @@ function buildBlogSchema(posts: BlogPost[], page: number) {
         "publisher": organizationRef(),
         "blogPost": posts.map((p) => ({
           "@type": "BlogPosting",
+          // Same @id as the post page's BlogPosting node, so both describe one entity.
+          "@id": `${SITE_URL}/blog/${p.slug}#article`,
           "headline": p.title,
           "url": SITE_URL + "/blog/" + p.slug,
           "image": p.imageUrl,
+          ...(p.datePublished ? { "datePublished": p.datePublished } : {}),
           "author": {
             "@type": "Person",
             "name": p.authorName,
