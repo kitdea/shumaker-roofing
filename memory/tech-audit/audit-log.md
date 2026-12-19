@@ -222,3 +222,81 @@
 - Performance: 2 full sequential PSI sweeps (54/54 each, 0 errors, 0 identical readings) + a targeted 3rd reading of the 6 URLs that were >4000ms LCP in both sweeps. Sweep 1 was very noisy (31 URLs >4000ms; sweep 2: 11). The 3rd reading cleared 5 of 6. Only `/blog/how-much-do-new-gutters-cost-maryland` (P-402, reopened; First Seen 2026-08-09) read >4000ms in all three (5371/8845/8827ms) — the sole open P1, stale 107 days.
 - P-325 `/book-appointment` CLS moved P1 → P2 in place (0.214 in both sweeps; the 0.421 reading from 11-22 did not repeat). Still open since 2026-06-08.
 - Data hygiene: findings.md already contained 13 duplicated IDs before this run (P-330, P-332, P-339, P-369, P-371, P-373, P-384, P-386, P-399, P-406, P-410, P-417, P-419 — an open row plus a closed copy, or two closed copies; present in the committed file, from the September runs' reopen path). Not touched this run; row-level counts above are exact.
+
+## 2026-12-06 21:52 UTC
+- URLs checked: 54
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 42 total (0 new, 17 resolved, 9 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 0
+- Open P2 issues: 49
+- Sitemap unchanged at 54 URLs; all 200, 0 hops. Health/SEO/GSC identical to the 2026-11-24 run.
+- Performance: 2 full sequential PSI sweeps (54/54 each, 0 errors). Sweep 1 was noisy (31 URLs >4000ms LCP); sweep 2 had only 1 (`/service-areas/chambersburg-pa`, 8967ms vs 1876ms in sweep 1). No URL was >4000ms in both sweeps, so the targeted 3rd reading list was empty and was skipped.
+- P-402 `/blog/how-much-do-new-gutters-cost-maryland` LCP (the sole P1, open since 2026-08-09) closed: readings were 8956ms and 2401ms, so the lowest reading is under threshold. It could reappear; the page was bimodal.
+- Open findings are all P2; none are P1 so there are no stale P1s.
+
+## 2026-12-06 22:35 UTC
+- URLs checked: 54
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 35 total (0 new, 20 resolved, 13 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 0
+- Open P2 issues: 42
+- Scheduled cron run (06:00 +08) that started 8 minutes after the manual 21:52 UTC run on the same UTC date. Sitemap and `audit.json` were byte-identical to that run (54 URLs, all 200, 0 hops); Health/SEO/GSC unchanged.
+- Performance: 2 full sequential PSI sweeps (54/54, 0 errors; ~20 min each, faster than prior runs) + targeted extra readings. Sweep 1 had 11 URLs >4000ms LCP, sweep 2 had 7; only `/contact` was >4000ms in both (8413/15218ms), and its targeted 3rd reading was 2476ms (score 79), so it is not confirmed. No P1 LCP.
+- `/book-appointment` CLS: lowest-LCP rule would have taken a 0.394 reading (P1), but CLS was 0.214 in the other 4 of 5 readings across the 12-06 and 12-07 runs (targeted 3rd reading 0.214), so P-325 was kept at P2 by manual override. Documented in performance-report.md.
+- Churn vs the 21:52 run (20 closed, 13 reopened, 0 new IDs) is PSI flapping on borderline scores (84-90), not a real change; reopened rows keep their original First Seen so all 42 open findings show as STALE.
+
+## 2026-12-13 22:30 UTC
+- URLs checked: 54
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 8 total (0 new, 30 resolved, 3 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 0
+- Open P2 issues: 15
+- Scheduled cron run (06:00 +08 on 12-14). Sitemap 54 URLs unchanged, all 200, 0 hops. Health/SEO/GSC identical to 12-06: same 6 Sanity image gaps (4 services, 2 blog), same S-085 og:image gap, GTM and verification tag present, canonical domain enforced. Dead-link check: only `/services/commercial-flat-low-slope-roofing-restoration` (linked from 4 service-area pages) is outside the inventory; it 308s to the canonical slug and ends 200, so not a finding.
+- Performance: 2 full sequential PSI sweeps (54/54, 0 errors; ~20 min each). Sweep 1 had 6 URLs >4000ms LCP, sweep 2 had 1 (`/services/chimney-maintenance`); none were >4000ms in both, so no LCP third reading. No P1 LCP.
+- `/book-appointment` CLS: 0.402 in both sweeps, 0.214 in a targeted re-read (a 4th re-read was identical, likely cached). The lowest-LCP rule would have set P-325 to P1; held at P2 by manual override because CLS is not >0.25 in every independent reading. Judgement call, documented in performance-report.md; if 0.402 recurs next run, promote to P1.
+- Open count fell 42 → 15 (30 closed, 3 reopened, 0 new IDs). This is mostly PSI lab variance: the best-of-readings dataset was unusually clean this run (only 7 of 54 URLs have any failing metric). It is not evidence of a code fix; expect borderline scores (85-90) to flap back. The 3 reopened (P-343 `/careers`, P-338 `/about`, P-355 `/services/chimney-maintenance`) keep their original First Seen, so they show as STALE.
+
+## 2026-12-16 12:21 UTC
+- URLs checked: 54
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 20 total (0 new, 0 resolved, 12 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 1
+- Open P2 issues: 26
+- On-demand run. All 54 URLs 200, 0 hops. Health/SEO/GSC identical to 12-13.
+- Performance: 2 sequential PSI sweeps (54/54, 0 errors). 5 URLs >4000ms LCP in sweep 1, none in sweep 2, so no LCP P1.
+- P-325 `/book-appointment` CLS raised P2 → P1: 0.400 / 0.410. Shifting element is the section below the GHL calendar.
+- The 12 reopened rows are score/CLS flapping (12-13 was an unusually clean reading), not a site change.
+
+## 2026-12-17 08:54 UTC
+- URLs checked: 54
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 21 total (0 new, 9 resolved, 10 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 0
+- Open P2 issues: 28
+- On-demand re-run after PR #233 (squash-merged as 5af2496, Vercel deploy success) to verify the `/book-appointment` fix. All 54 URLs 200, 0 hops. Health/SEO/GSC identical to 12-16.
+- P-325 `/book-appointment` CLS above threshold: CLOSED. CLS 0.016 in sweep 1 (was 0.400/0.410 on 12-16, 0.402 in a Playwright repro). The separate P-326 performance-score finding stays open (score 83, P2).
+- Performance: 2 sequential PSI sweeps (54/54, 0 errors). The 9 resolved / 10 reopened rows are score flapping around the 90 line, not site changes, apart from P-325.
+- merge.py was run twice by mistake; the second run reported all-zero new/resolved because it diffs against the already-merged findings.md. The counts above were recomputed from `.logs/ta-data-2026-12-17/findings.before.md`.
+
+## 2026-12-18 22:24 UTC
+- URLs checked: 55
+- Health findings: 6 total (0 new, 0 resolved)
+- SEO findings: 1 total (0 new, 0 resolved)
+- Performance findings: 26 total (0 new, 10 resolved, 15 reopened)
+- GSC findings: 0 total (0 new, 0 resolved) — fully clean
+- Open P1 issues: 0
+- Open P2 issues: 33
+- On-demand run. Sitemap grew 54 → 55 (`/blog/page/2`, pagination). All 55 URLs 200, 0 hops. Health/SEO/GSC otherwise identical to 12-17.
+- Checker false positive fixed: the 4 `/service-areas/*` pages have `Service` `@id` reference stubs in an `OfferCatalog` (PR #237); `audit.py` now resolves them against the full `Service` nodes on `/services/{slug}`. 52 stubs, 14 full defs, 0 unresolved. No finding raised.
+- Performance: 2 sequential PSI sweeps (55/55, 0 errors). Three URLs >4000ms LCP in sweep 1 only (`/services/gutter-installation`, `/services/chimney-maintenance`, `/blog/gutter-repair-vs-replacement`; all 1876ms in sweep 2), so no third reading and no P1.
+- The 10 resolved / 15 reopened rows are score flapping around the 90 line (scores 75-89), not site changes. P-430 `/` CLS closed. `/book-appointment` CLS 0.016 / 0.153; P-325 stays closed.

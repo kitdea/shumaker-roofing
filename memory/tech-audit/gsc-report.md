@@ -1,4 +1,4 @@
-# GSC Readiness Report — 2026-11-24 00:40 UTC
+# GSC Readiness Report — 2026-12-18 22:24 UTC
 
 | Check | Target | Finding | Severity |
 |-------|--------|---------|----------|

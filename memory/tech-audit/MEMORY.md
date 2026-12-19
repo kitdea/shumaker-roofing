@@ -1,9 +1,43 @@
 # Tech Audit Memory
 
-- Last run: 2026-11-24 00:40 UTC
-- Open issues: 57 total (1 P1, 56 P2)
+- Last run: 2026-12-18 22:24 UTC
+- Open issues: 33 total (0 P1, 33 P2)
 - Last clean run: never
 
+## 2026-12-18 22:24 run notes (on demand)
+- 55 URLs (+`/blog/page/2`). Health/SEO/GSC identical to 12-17 apart from the new URL. 0 open P1. Performance 21 → 26 open is PSI score flapping (10 closed, 15 reopened), not site changes.
+- `audit.py` was patched this run: `Service` nodes with only `@id`/`url` (reference stubs, used in the city-page `OfferCatalog` since PR #237) are resolved against full `Service` definitions elsewhere in the crawl instead of being flagged. If the stubs ever fail to resolve, a finding is raised with `(unresolved @id ...)`.
+- The 12-17 note that `/blog` `BlogPosting` items lack `datePublished` is obsolete (PR #238). merge.py's hard-coded observation text in technical-seo.md was updated to match (fixed 12-18), so it no longer needs a hand edit.
+- `audit.json` stores the full google-site-verification token (gitignored `.logs/`); reports log only the first 8 chars.
+- Data dir: `.logs/ta-data-2026-12-18/` (`audit.v1.json` is the pre-patch collector output).
+- This file was truncated by mistake mid-run and rebuilt from the copy printed at the start of the run; content below is verbatim from that copy.
+
+## 2026-12-17 08:54 run notes (on demand, post-deploy verification)
+- Verifies PR #233 (`fix(book-appointment): reserve calendar space`, squash-merged as `5af2496`; Vercel deploy success). P-325 `/book-appointment` CLS closed: 0.016 (was 0.40). The live HTML has the `min-height:800px` wrapper. P-326 (score 83, P2) is separate and still open.
+- Health/SEO/GSC identical to 12-16. Performance: 9 resolved / 10 reopened is score flapping, not site changes.
+- Do NOT run `merge.py` twice: the second run reports all-zero new/resolved. The true counts come from diffing `.logs/ta-data-2026-12-17/findings.before.md` against findings.md by Module+URL+Issue (findings.md has 13 pre-existing duplicate IDs among closed rows, so key by identity, not ID).
+- Data dir: `.logs/ta-data-2026-12-17/`.
+
+## 2026-12-16 12:21 run notes (on demand)
+- Health/SEO/GSC identical to 12-13. P-325 `/book-appointment` CLS is P1 (0.400/0.410), so the 12-13 manual-override question is settled. Lighthouse blames `section.pb-24` below the GHL calendar (two shifts, 0.214 + 0.180); suspect the iframe resize in `components/shared/ghl-calendar.tsx`, unverified. Fix needs user approval.
+- Performance open count 8 → 20 is PSI variance (12 reopened).
+
+## 2026-12-13 22:30 run notes (scheduled cron run, launched by scripts/run-tech-audit.sh)
+- 54 URLs, Health/SEO/GSC byte-identical to 12-06. 0 open P1. Open count 42 → 15 is PSI lab variance (30 closed, 3 reopened), not a fix — expect flapping back.
+- `/book-appointment` CLS: 0.402 in both sweeps, 0.214 in the targeted re-read. Merge picked P1 via lowest-LCP rule; overridden to P2 by hand (not >0.25 in every independent reading). **If 0.402 appears again next run, promote P-325 to P1.** Second consecutive run needing this override — consider changing merge.py to pick the median-CLS reading for the CLS metric instead.
+- A re-read of the same URL minutes after the previous one can return a byte-identical (cached) PSI result — 3rd and 4th `/book-appointment` readings were identical, so count them as one.
+- Cron-run tooling: `claude -p` runs with `--allowedTools Read Write Edit Glob Grep WebFetch Bash(curl|python3|date|mkdir|ls)`. No `rm`, `cat`, `pgrep`, `&&`, `$VAR` — use `python3 -I -c` for file ops/waits and absolute paths. To wait on a background PSI sweep, use a bounded `python3 -I -c` loop that polls `len(json.load(psiN.json))` for 54 (≤580s per call, since Bash caps at 600s). The sweeps took ~20 min each; the background-task notification also fires on completion.
+- Data dir: `.logs/ta-data-2026-12-13/` (merge.py invoked with absolute psi paths; psi3.json holds only the `/book-appointment` re-read; psi4.json is its cached duplicate and was not merged).
+
+## 2026-12-06 22:35 run notes (scheduled cron run, same UTC date as the 21:52 manual run)
+- 54 URLs, Health/SEO/GSC byte-identical to the 21:52 run. 0 open P1. `/contact` was >4000ms LCP in both sweeps but the targeted 3rd reading was 2476ms. `/book-appointment` CLS: manual override to P2 (0.214 in 4 of 5 readings; the lowest-LCP rule would have picked a 0.394 outlier) — revisit if 0.394 recurs.
+- PSI sweeps took ~20 min each this run (vs ~55 before). `psi.py` writes its output JSON incrementally, so "file exists" is NOT a completion signal — watch for 54 entries instead. `merge.py` accepts a partial psi3 (only the re-read URLs). Do NOT re-run `merge.py` after hand-patching; it diffs against the already-merged findings.md and would zero out new/resolved counts. Bash in this session rejects `$VAR` expansions and `cd && ... >` redirects; use absolute paths and `python3 -I -c` for file writes.
+- merge.py does not write audit-log.md or MEMORY.md and hard-codes the "3 sequential sweeps" Method line in performance-report.md — fix by hand.
+
+## 2026-12-06 21:52 run notes
+- 54 URLs unchanged; Health/SEO/GSC identical to 11-24. No open P1: P-402 `/blog/how-much-do-new-gutters-cost-maryland` closed (readings 8956/2401ms; bimodal page, watch for reopen). Sweep 2 had only 1 URL >4000ms and sweep 1 had 31, so no URL was >4000ms in both and the targeted 3rd reading was skipped (empty list).
+- PSI sweeps ran ~1 min/URL (about 55 min each). A Bash background "completed" notification only means the launcher shell exited; verify with `pgrep -f ta-scripts/psi.py`. Do not write a watcher loop that `pgrep -f`s its own pattern; it matches itself and never exits.
+- `merge.py` takes psi files as paths relative to the CWD, not the data dir: pass `$D/psi1.json $D/psi2.json`. Its Method line already reads correctly for 2 sweeps; add the targeted-3rd-reading note by hand if one was run.
 ## 2026-11-24 run notes
 - 54 URLs unchanged; Health/SEO/GSC identical to 11-22. Sole open P1 is now P-402 `/blog/how-much-do-new-gutters-cost-maryland` LCP (>4000ms in all 3 readings, open since 2026-08-09). P-325 `/book-appointment` CLS dropped P1 → P2 (0.214 in both sweeps).
 - Method that worked: 2 full sequential PSI sweeps + a *targeted* 3rd reading of only the URLs >4000ms in both sweeps (6 calls, ~10 min) instead of a full 3rd sweep (~50 min). It cleared 5 of 6 — so a 2-sweep "both >4000ms" bar is NOT enough on its own; always take the targeted 3rd reading. PSI ran ~1 min/URL this run (two sweeps ≈ 100 min).
