@@ -1,8 +1,8 @@
-# Health Report — 2026-11-24 00:40 UTC
+# Health Report — 2026-12-18 22:24 UTC
 
-Sitemap fetched via raw HTTP from `https://www.shumakerroofing.com/sitemap.xml` (www redirects 308 → non-www, final `https://shumakerroofing.com/sitemap.xml`). All `<loc>` values stored verbatim (non-www, no trailing slash). 54 URLs checked.
+Sitemap fetched via raw HTTP from `https://www.shumakerroofing.com/sitemap.xml` (www redirects 308 → non-www, final `https://shumakerroofing.com/sitemap.xml`). All `<loc>` values stored verbatim (non-www, no trailing slash). 55 URLs checked.
 
-Dead-link check (Step 1.4): every internal `<a href>` resolves to an inventory URL except `/services/commercial-flat-low-slope-roofing-restoration` (linked from 4 page(s): /service-areas/chambersburg-pa, /service-areas/frederick-md, /service-areas/hagerstown-md, /service-areas/reston-va). Those resolve with a single 308 from the non-www host to the canonical `/services/commercial-flat-and-low-slope-roofing-restoration` (200) — not a 404, so no finding; the links could point at the canonical URL directly.
+Dead-link check (Step 1.4): no dead internal links.
 
 | URL | HTTP Status | Redirect Hops | Issue | Severity |
 |-----|-------------|---------------|-------|----------|
@@ -34,6 +34,7 @@ Dead-link check (Step 1.4): every internal `<a href>` resolves to an inventory U
 | /services/storm-damage-restoration | 200 | 0 | Sanity field integrity: servicesImage missing (H-025) | P2 |
 | /services/siding | 200 | 0 | OK | — |
 | /services/windows | 200 | 0 | Sanity field integrity: servicesImage missing (H-053) | P2 |
+| /blog/page/2 | 200 | 0 | OK | — |
 | /blog/gutter-repair-vs-replacement | 200 | 0 | OK | — |
 | /blog/replacing-gutters-with-new-roof-frederick-md | 200 | 0 | Sanity field integrity: featuredImage missing (H-050) | P2 |
 | /blog/what-to-expect-roof-rejuvenation-frederick-md | 200 | 0 | OK | — |
