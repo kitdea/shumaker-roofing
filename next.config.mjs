@@ -78,6 +78,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/author/shumakerroofing',
+        destination: '/blog/author/tyler-schisler',
+        permanent: true,
+      },
+      {
+        source: '/roofing-company-frederick-md',
+        destination: '/service-areas/frederick-md',
+        permanent: true,
+      },
+      {
         source: '/blog/maryland-roof-rejuvenation-contractor-frederick-md',
         destination: '/blog/what-is-roof-rejuvenation',
         permanent: true,
