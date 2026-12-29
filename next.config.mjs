@@ -1106,6 +1106,29 @@ const nextConfig = {
         destination: '/service-areas/frederick-md',
         permanent: true,
       },
+      // Chimney maintenance service pages were migrated to a new slug, 
+      // but some old URLs are still linked from Google search results. 
+      // Redirect them to the new service page.
+      {
+        source: '/:slug(chimney-maintenance-in-.*)',
+        destination: '/services/chimney-maintenance',
+        permanent: true,
+      },
+      {
+        source: '/chimney-flashing',
+        destination: '/services/chimney-maintenance',
+        permanent: true,
+      },
+      {
+        source: '/chimney_flashing_waterproofing.html',
+        destination: '/services/chimney-maintenance',
+        permanent: true,
+      },
+      {
+        source: '/chimneywaterproofing.php',
+        destination: '/services/chimney-maintenance',
+        permanent: true,
+      },
     ];
   },
   async headers() {
