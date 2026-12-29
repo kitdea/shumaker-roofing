@@ -1129,6 +1129,11 @@ const nextConfig = {
         destination: '/services/chimney-maintenance',
         permanent: true,
       },
+      {
+        source: '/how-to-tell-if-your-plumbing-vent-is-clogged',
+        destination: '/services/roof-repair',
+        permanent: true,
+      },
     ];
   },
   async headers() {
