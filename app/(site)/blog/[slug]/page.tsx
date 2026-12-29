@@ -23,6 +23,10 @@ import { SITE_URL, FALLBACK_BLOG_IMAGE, formatLongDate } from "@/lib/utils";
 function getPortableTextComponents(fallbackAlt: string): PortableTextComponents {
   return {
     marks: portableTextMarks,
+    block: {
+      // The page header already renders the post title as the only H1.
+      h1: ({ children }) => <h2>{children}</h2>,
+    },
     types: {
       image: ({ value }) => {
         const url = urlFor(value);
